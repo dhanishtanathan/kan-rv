@@ -1,0 +1,12 @@
+[tb] loaded firmware: /home/dhanishta/build/kanrv/kernels/scalar_toyfn_rtl_prof.hex
+KANRV bench=toyfn variant=scalar samples=600 mismatches=0
+TOTAL cycles=6572596 instret=5108459
+SETUP cycles=10 instret=6
+CALIB cycles=384 instret=64 probes=64
+REGION silu cycles=218400 instret=163800 probes=4200
+REGION interval cycles=273581 instret=185204 probes=4200
+REGION basis cycles=3174516 instret=2599974 probes=4200
+REGION mac cycles=2030753 instret=1416576 probes=4200
+REGION node cycles=307728 instret=226288 probes=1200
+[tb] program exited: code=0 after 6580543 cycles
+RUN variant=scalar bench=toyfn target=rtl profile=1 limit=0 exit=0 wall_s=37.344842227

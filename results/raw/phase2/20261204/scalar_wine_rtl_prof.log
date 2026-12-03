@@ -1,0 +1,12 @@
+[tb] loaded firmware: /home/dhanishta/build/kanrv/kernels/scalar_wine_rtl_prof.hex
+KANRV bench=wine variant=scalar samples=320 mismatches=0
+TOTAL cycles=8205768 instret=6296890
+SETUP cycles=10 instret=6
+CALIB cycles=384 instret=64 probes=64
+REGION silu cycles=251726 instret=187200 probes=4800
+REGION interval cycles=312077 instret=211255 probes=4800
+REGION basis cycles=3607128 instret=2952492 probes=4800
+REGION mac cycles=3359351 instret=2353453 probes=4800
+REGION node cycles=136266 instret=101591 probes=640
+[tb] program exited: code=0 after 8213663 cycles
+RUN variant=scalar bench=wine target=rtl profile=1 limit=0 exit=0 wall_s=41.113528563

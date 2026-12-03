@@ -1,0 +1,12 @@
+[tb] loaded firmware: /home/dhanishta/build/kanrv/kernels/scalar_airfoil_rtl_prof.hex
+KANRV bench=airfoil variant=scalar samples=301 mismatches=0
+TOTAL cycles=7092349 instret=5444154
+SETUP cycles=10 instret=6
+CALIB cycles=384 instret=64 probes=64
+REGION silu cycles=205190 instret=152607 probes=3913
+REGION interval cycles=250836 instret=172459 probes=3913
+REGION basis cycles=2846025 instret=2353260 probes=3913
+REGION mac cycles=3085624 instret=2171683 probes=3913
+REGION node cycles=230579 instret=166706 probes=602
+[tb] program exited: code=0 after 7100279 cycles
+RUN variant=scalar bench=airfoil target=rtl profile=1 limit=0 exit=0 wall_s=36.253587169

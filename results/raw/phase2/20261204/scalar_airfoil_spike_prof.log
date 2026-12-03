@@ -1,0 +1,10 @@
+KANRV bench=airfoil variant=scalar samples=301 mismatches=0
+TOTAL cycles=5444155 instret=5444154
+SETUP cycles=6 instret=6
+CALIB cycles=192 instret=64 probes=64
+REGION silu cycles=160433 instret=152607 probes=3913
+REGION interval cycles=180285 instret=172459 probes=3913
+REGION basis cycles=2361086 instret=2353260 probes=3913
+REGION mac cycles=2179509 instret=2171683 probes=3913
+REGION node cycles=167910 instret=166706 probes=602
+RUN variant=scalar bench=airfoil target=spike profile=1 limit=0 exit=0 wall_s=.135755694

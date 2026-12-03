@@ -1,0 +1,10 @@
+KANRV bench=wine variant=scalar samples=320 mismatches=0
+TOTAL cycles=6296891 instret=6296890
+SETUP cycles=6 instret=6
+CALIB cycles=192 instret=64 probes=64
+REGION silu cycles=196800 instret=187200 probes=4800
+REGION interval cycles=220855 instret=211255 probes=4800
+REGION basis cycles=2962092 instret=2952492 probes=4800
+REGION mac cycles=2363053 instret=2353453 probes=4800
+REGION node cycles=102871 instret=101591 probes=640
+RUN variant=scalar bench=wine target=spike profile=1 limit=0 exit=0 wall_s=.137157787

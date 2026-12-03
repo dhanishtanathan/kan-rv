@@ -1,0 +1,10 @@
+KANRV bench=toyfn variant=scalar samples=600 mismatches=0
+TOTAL cycles=5108460 instret=5108459
+SETUP cycles=6 instret=6
+CALIB cycles=192 instret=64 probes=64
+REGION silu cycles=172200 instret=163800 probes=4200
+REGION interval cycles=193604 instret=185204 probes=4200
+REGION basis cycles=2608374 instret=2599974 probes=4200
+REGION mac cycles=1424976 instret=1416576 probes=4200
+REGION node cycles=228688 instret=226288 probes=1200
+RUN variant=scalar bench=toyfn target=spike profile=1 limit=0 exit=0 wall_s=.183445508

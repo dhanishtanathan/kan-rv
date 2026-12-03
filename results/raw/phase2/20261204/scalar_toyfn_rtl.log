@@ -1,0 +1,6 @@
+[tb] loaded firmware: /home/dhanishta/build/kanrv/kernels/scalar_toyfn_rtl.hex
+KANRV bench=toyfn variant=scalar samples=600 mismatches=0
+TOTAL cycles=6089711 instret=4725993
+SETUP cycles=9 instret=6
+[tb] program exited: code=0 after 6091376 cycles
+RUN variant=scalar bench=toyfn target=rtl profile=0 limit=0 exit=0 wall_s=32.432844484
