@@ -1,0 +1,4 @@
+model,clip,cv5_val_r2_mean,cv5_val_r2_sd,test_r2
+ols,,0.3280,0.0468,0.3868
+ols,3.0,0.3379,0.0491,0.3800
+train_mean,,,,-0.0029

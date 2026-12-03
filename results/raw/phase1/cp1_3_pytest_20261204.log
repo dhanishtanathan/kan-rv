@@ -1,0 +1,57 @@
+=== CP-1.3 property tests (20261204) ===
+start-utc: 2026-12-03T18:56:16Z
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /mnt/c/Users/Lenovo/RISC-V KAN/.venv/bin/python
+rootdir: /mnt/c/Users/Lenovo/RISC-V KAN
+collecting ... collected 47 items
+
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[0] PASSED [  2%]
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[1] PASSED [  4%]
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[2] PASSED [  6%]
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[3] PASSED [  8%]
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[4] PASSED [ 10%]
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[5] PASSED [ 12%]
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[6] PASSED [ 14%]
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[7] PASSED [ 17%]
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[8] PASSED [ 19%]
+sw/golden/tests/test_golden.py::test_bspline_core_matches_scipy[9] PASSED [ 21%]
+sw/golden/tests/test_golden.py::test_partition_of_unity_and_local_support[0] PASSED [ 23%]
+sw/golden/tests/test_golden.py::test_partition_of_unity_and_local_support[1] PASSED [ 25%]
+sw/golden/tests/test_golden.py::test_partition_of_unity_and_local_support[2] PASSED [ 27%]
+sw/golden/tests/test_golden.py::test_partition_of_unity_and_local_support[3] PASSED [ 29%]
+sw/golden/tests/test_golden.py::test_partition_of_unity_and_local_support[4] PASSED [ 31%]
+sw/golden/tests/test_golden.py::test_outside_grid_is_zero PASSED         [ 34%]
+sw/golden/tests/test_golden.py::test_rounding_and_saturation_semantics PASSED [ 36%]
+sw/golden/tests/test_golden.py::test_fixed_tracks_float[0] PASSED        [ 38%]
+sw/golden/tests/test_golden.py::test_fixed_tracks_float[1] PASSED        [ 40%]
+sw/golden/tests/test_golden.py::test_fixed_tracks_float[2] PASSED        [ 42%]
+sw/golden/tests/test_golden.py::test_fixed_tracks_float[3] PASSED        [ 44%]
+sw/golden/tests/test_golden.py::test_fixed_tracks_float[4] PASSED        [ 46%]
+sw/golden/tests/test_golden.py::test_fixed_tracks_float[5] PASSED        [ 48%]
+sw/golden/tests/test_golden.py::test_fixed_spline_zero_outside_grid PASSED [ 51%]
+sw/golden/tests/test_golden.py::test_fixed_interval_search[0] PASSED     [ 53%]
+sw/golden/tests/test_golden.py::test_fixed_interval_search[1] PASSED     [ 55%]
+sw/golden/tests/test_golden.py::test_fixed_interval_search[2] PASSED     [ 57%]
+sw/golden/tests/test_golden.py::test_fixed_interval_search[3] PASSED     [ 59%]
+sw/golden/tests/test_golden.py::test_silu_lut_accuracy_and_tails PASSED  [ 61%]
+sw/golden/tests/test_golden.py::test_basis_fixed_partition_of_unity PASSED [ 63%]
+sw/golden/tests/test_golden.py::test_fixed_every_knot_and_neighbours[12] PASSED [ 65%]
+sw/golden/tests/test_golden.py::test_fixed_every_knot_and_neighbours[13] PASSED [ 68%]
+sw/golden/tests/test_golden.py::test_fixed_every_knot_and_neighbours[14] PASSED [ 70%]
+sw/golden/tests/test_golden.py::test_fixed_every_knot_and_neighbours[15] PASSED [ 72%]
+sw/golden/tests/test_golden.py::test_fixed_every_knot_and_neighbours[16] PASSED [ 74%]
+sw/golden/tests/test_golden.py::test_fixed_forward_saturates_at_rails PASSED [ 76%]
+sw/golden/tests/test_golden.py::test_fixed_zero_and_negative_inputs_sign_symmetry PASSED [ 78%]
+sw/golden/tests/test_golden.py::test_silu_at_int32_rails PASSED          [ 80%]
+sw/golden/tests/test_kanrv_isa.py::test_program_matches_golden_synthetic[0] PASSED [ 82%]
+sw/golden/tests/test_kanrv_isa.py::test_program_matches_golden_synthetic[1] PASSED [ 85%]
+sw/golden/tests/test_kanrv_isa.py::test_program_matches_golden_synthetic[2] PASSED [ 87%]
+sw/golden/tests/test_kanrv_isa.py::test_program_matches_golden_synthetic[3] PASSED [ 89%]
+sw/golden/tests/test_kanrv_isa.py::test_program_matches_golden_benchmarks[airfoil] PASSED [ 91%]
+sw/golden/tests/test_kanrv_isa.py::test_program_matches_golden_benchmarks[wine] PASSED [ 93%]
+sw/golden/tests/test_kanrv_isa.py::test_program_matches_golden_benchmarks[toyfn] PASSED [ 95%]
+sw/golden/tests/test_kanrv_isa.py::test_encoding_fields_round_trip PASSED [ 97%]
+sw/golden/tests/test_kanrv_isa.py::test_wtab_ignores_out_of_map_writes PASSED [100%]
+
+============================== 47 passed in 7.85s ==============================
+end-utc: 2026-12-03T18:56:27Z  wall-s: 11  pytest exit: 0

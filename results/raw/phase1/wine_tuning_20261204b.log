@@ -1,0 +1,26 @@
+=== Phase 1 Wine tuning (20261204b) ===
+start-utc: 2026-12-03T18:40:40Z
+[cfg  5] {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.001, 'clip': 3.0}  best mean val R2=0.3368 at step 1; final-step -0.2198; 171 s
+[cfg  6] {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.01, 'clip': 3.0}  best mean val R2=0.3603 at step 1; final-step 0.1402; 154 s
+[cfg  7] {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.1, 'clip': 3.0}  best mean val R2=-0.0049 at step 1; final-step -0.0053; 151 s
+[cfg  8] {'opt': 'Adam', 'lr': 0.01, 'steps': 200, 'lamb': 0.0, 'clip': None}  best mean val R2=0.3551 at step 43; final-step 0.1416; 53 s
+[cfg  9] {'opt': 'Adam', 'lr': 0.01, 'steps': 200, 'lamb': 0.01, 'clip': None}  best mean val R2=0.3560 at step 71; final-step 0.2457; 58 s
+[cfg 10] {'opt': 'Adam', 'lr': 0.01, 'steps': 200, 'lamb': 0.0, 'clip': 3.0}  best mean val R2=0.3475 at step 43; final-step 0.0924; 49 s
+[cfg 11] {'opt': 'Adam', 'lr': 0.01, 'steps': 200, 'lamb': 0.01, 'clip': 3.0}  best mean val R2=0.3608 at step 42; final-step 0.2581; 57 s
+wrote /mnt/c/Users/Lenovo/RISC-V KAN/sw/mapping/../../results/raw/phase1/wine_tuning_20261204b.csv; search wall time 693 s
+
+selection over wine_tuning_20261204b.csv, wine_tuning_20261203a.csv
+  cfg  0 {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.0, 'clip': None}: best mean val R2 0.3318 (sd 0.0490, n=15) at step 1
+  cfg  1 {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.001, 'clip': None}: best mean val R2 0.3347 (sd 0.0486, n=15) at step 1
+  cfg  2 {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.01, 'clip': None}: best mean val R2 0.3540 (sd 0.0373, n=15) at step 1
+  cfg  3 {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.1, 'clip': None}: best mean val R2 -0.0053 (sd 0.0069, n=15) at step 3
+  cfg  4 {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.0, 'clip': 3.0}: best mean val R2 0.3405 (sd 0.0567, n=15) at step 1
+  cfg  5 {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.001, 'clip': 3.0}: best mean val R2 0.3368 (sd 0.0553, n=15) at step 1
+  cfg  6 {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.01, 'clip': 3.0}: best mean val R2 0.3603 (sd 0.0413, n=15) at step 1
+  cfg  7 {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.1, 'clip': 3.0}: best mean val R2 -0.0049 (sd 0.0055, n=15) at step 1
+  cfg  8 {'opt': 'Adam', 'lr': 0.01, 'steps': 200, 'lamb': 0.0, 'clip': None}: best mean val R2 0.3551 (sd 0.0433, n=15) at step 43
+  cfg  9 {'opt': 'Adam', 'lr': 0.01, 'steps': 200, 'lamb': 0.01, 'clip': None}: best mean val R2 0.3560 (sd 0.0409, n=15) at step 71
+  cfg 10 {'opt': 'Adam', 'lr': 0.01, 'steps': 200, 'lamb': 0.0, 'clip': 3.0}: best mean val R2 0.3475 (sd 0.0523, n=15) at step 43
+  cfg 11 {'opt': 'Adam', 'lr': 0.01, 'steps': 200, 'lamb': 0.01, 'clip': 3.0}: best mean val R2 0.3608 (sd 0.0353, n=15) at step 42
+SELECTED cfg 11: {'opt': 'Adam', 'lr': 0.01, 'steps': 200, 'lamb': 0.01, 'clip': 3.0} steps=42 mean val R2=0.3608
+end-utc: 2026-12-03T18:53:15Z  wall-s: 755  exit: 0

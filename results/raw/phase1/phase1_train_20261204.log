@@ -1,0 +1,22 @@
+=== Phase 1 training + CP-1.1 (20261204) ===
+start-utc: 2026-12-03T18:53:30Z
+Python 3.12.3
+torch 2.13.0+cu130
+
+=== airfoil: width=[5, 8, 1] grid=5 k=3 ===
+[airfoil] fit wall time 36.1 s
+[airfoil] pykan test RMSE(std)=0.2121  R2=0.9477
+[airfoil] CP-1.1 golden-vs-pykan: max|d|=8.229e-07 mean|d|=1.771e-07 tol=2.0e-04 PASS
+
+=== wine: width=[11, 4, 1] grid=5 k=3 ===
+[wine] fit wall time 1.0 s
+[wine] pykan test RMSE(std)=0.8051  R2=0.3892
+[wine] CP-1.1 golden-vs-pykan: max|d|=2.061e-07 mean|d|=3.786e-08 tol=2.0e-04 PASS
+
+=== toyfn: width=[2, 5, 1] grid=5 k=3 ===
+[toyfn] fit wall time 13.3 s
+[toyfn] pykan test RMSE(std)=0.0030  R2=1.0000
+[toyfn] CP-1.1 golden-vs-pykan: max|d|=9.450e-07 mean|d|=1.026e-07 tol=2.0e-04 PASS
+
+CP-1.1 overall: PASS
+end-utc: 2026-12-03T18:56:10Z  wall-s: 160  trainer exit: 0

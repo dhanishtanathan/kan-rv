@@ -1,0 +1,116 @@
+=== Phase 1 Wine tuning (20261203a) ===
+start-utc: 2026-12-03T18:23:54Z
+[cfg  0] {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.0, 'clip': None}  best mean val R2=0.3318 at step 1 (sd over runs 0.0490); final-step -0.2474; 189 s
+[cfg  1] {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.001, 'clip': None}  best mean val R2=0.3347 at step 1 (sd over runs 0.0486); final-step -0.3558; 172 s
+[cfg  2] {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.01, 'clip': None}  best mean val R2=0.3540 at step 1 (sd over runs 0.0373); final-step 0.1126; 167 s
+[cfg  3] {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.1, 'clip': None}  best mean val R2=-0.0053 at step 3 (sd over runs 0.0069); final-step -0.0054; 142 s
+[cfg  4] {'opt': 'LBFGS', 'lr': 1.0, 'steps': 30, 'lamb': 0.0, 'clip': 3.0}  best mean val R2=0.3405 at step 1 (sd over runs 0.0567); final-step -0.2254; 118 s
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+lstsq failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/sw/mapping/tune_wine.py", line 134, in <module>
+    main()
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/sw/mapping/tune_wine.py", line 106, in main
+    res = model.fit(ds, opt=c["opt"], lr=c["lr"], steps=c["steps"],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/.venv/lib/python3.12/site-packages/kan/MultKAN.py", line 1549, in fit
+    self.update_grid(dataset['train_input'][train_id])
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/.venv/lib/python3.12/site-packages/kan/MultKAN.py", line 714, in update_grid
+    self.update_grid_from_samples(x)
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/.venv/lib/python3.12/site-packages/kan/MultKAN.py", line 708, in update_grid_from_samples
+    self.act_fun[l].update_grid_from_samples(self.acts[l])
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/.venv/lib/python3.12/site-packages/kan/KANLayer.py", line 217, in update_grid_from_samples
+    self.coef.data = curve2coef(x_pos, y_eval, self.grid, self.k)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/.venv/lib/python3.12/site-packages/kan/spline.py", line 131, in curve2coef
+    return coef
+           ^^^^
+UnboundLocalError: cannot access local variable 'coef' where it is not associated with a value
+end-utc: 2026-12-03T18:39:22Z  wall-s: 928  exit: 1

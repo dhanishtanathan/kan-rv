@@ -1,0 +1,4 @@
+benchmark,n_test,max_abs_diff,mean_abs_diff,abs_tolerance,cp1_1,pykan_test_rmse_std,pykan_test_r2
+airfoil,301,1.087199e-06,1.996141e-07,2.0e-04,PASS,0.178739,0.962854
+wine,320,3.724819e-06,3.366592e-07,2.0e-04,PASS,1.105106,-0.150793
+toyfn,600,8.861192e-07,1.107960e-07,2.0e-04,PASS,0.002741,0.999993
