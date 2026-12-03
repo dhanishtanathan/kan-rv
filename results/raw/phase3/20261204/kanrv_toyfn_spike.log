@@ -1,0 +1,4 @@
+KANRV bench=toyfn variant=kanrv samples=600 mismatches=0
+TOTAL cycles=184217 instret=184216
+SETUP cycles=5898 instret=5898
+RUN variant=kanrv bench=toyfn target=spike profile=0 limit=0 exit=0 wall_s=.038553858

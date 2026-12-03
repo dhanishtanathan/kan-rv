@@ -1,0 +1,7 @@
+bench,variant,target,profile,samples,mismatches,exit,kind,region,cycles,instret,probes,log
+airfoil,kanrv,spike,0,301,0,0,TOTAL,,180617,180616,,kanrv_airfoil_spike.log
+airfoil,kanrv,spike,0,301,0,0,SETUP,,9463,9463,,kanrv_airfoil_spike.log
+toyfn,kanrv,spike,0,600,0,0,TOTAL,,184217,184216,,kanrv_toyfn_spike.log
+toyfn,kanrv,spike,0,600,0,0,SETUP,,5898,5898,,kanrv_toyfn_spike.log
+wine,kanrv,spike,0,320,0,0,TOTAL,,186577,186576,,kanrv_wine_spike.log
+wine,kanrv,spike,0,320,0,0,SETUP,,9871,9871,,kanrv_wine_spike.log

@@ -1,0 +1,32 @@
+=== CP-3.1 encoding check (20261204) start-utc: 2026-12-03T19:01:42Z
+  kan.wtab x0,x1,x2: as=0x0020800b ref=0x0020800b ok
+  kan.wtab x0,x6,x7: as=0x0073000b ref=0x0073000b ok
+  kan.wtab x0,x11,x12: as=0x00c5800b ref=0x00c5800b ok
+  kan.wtab x0,x30,x29: as=0x01df000b ref=0x01df000b ok
+  kan.wtab x0,x0,x31: as=0x01f0000b ref=0x01f0000b ok
+  kan.wtab x0,x31,x0: as=0x000f800b ref=0x000f800b ok
+  kan.bas  x0,x1,x2: as=0x0020900b ref=0x0020900b ok
+  kan.bas  x5,x6,x7: as=0x0073128b ref=0x0073128b ok
+  kan.bas  x10,x11,x12: as=0x00c5950b ref=0x00c5950b ok
+  kan.bas  x31,x30,x29: as=0x01df1f8b ref=0x01df1f8b ok
+  kan.bas  x15,x0,x31: as=0x01f0178b ref=0x01f0178b ok
+  kan.bas  x1,x31,x0: as=0x000f908b ref=0x000f908b ok
+  kan.edge x0,x1,x2: as=0x0020a00b ref=0x0020a00b ok
+  kan.edge x5,x6,x7: as=0x0073228b ref=0x0073228b ok
+  kan.edge x10,x11,x12: as=0x00c5a50b ref=0x00c5a50b ok
+  kan.edge x31,x30,x29: as=0x01df2f8b ref=0x01df2f8b ok
+  kan.edge x15,x0,x31: as=0x01f0278b ref=0x01f0278b ok
+  kan.edge x1,x31,x0: as=0x000fa08b ref=0x000fa08b ok
+  kan.node x0,x1,x2: as=0x0020b00b ref=0x0020b00b ok
+  kan.node x5,x6,x7: as=0x0073328b ref=0x0073328b ok
+  kan.node x10,x11,x12: as=0x00c5b50b ref=0x00c5b50b ok
+  kan.node x31,x30,x29: as=0x01df3f8b ref=0x01df3f8b ok
+  kan.node x15,x0,x31: as=0x01f0378b ref=0x01f0378b ok
+  kan.node x1,x31,x0: as=0x000fb08b ref=0x000fb08b ok
+1. assembler vs reference encoder: 24 words, 0 mismatches
+2. standard RV32IMCV objdump: 24 words, 0 decoded as a standard instruction
+       0:	0020800b          	.insn	4, 0x0020800b
+       4:	0073000b          	.insn	4, 0x0073000b
+       8:	00c5800b          	.insn	4, 0x00c5800b
+       c:	01df000b          	.insn	4, 0x01df000b
+RESULT PASS  end-utc: 2026-12-03T19:01:43Z
