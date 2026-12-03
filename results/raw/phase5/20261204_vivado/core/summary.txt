@@ -1,0 +1,1 @@
+kanfu=0 part=xc7a100tcsg324-1 period_ns=20 wns_ns=0.300 fmax_mhz=50.76 flow_wall_s=254

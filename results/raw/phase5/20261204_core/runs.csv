@@ -1,0 +1,13 @@
+bench,variant,target,profile,samples,mismatches,exit,kind,region,cycles,instret,probes,log
+airfoil,kanrv,rtl,0,301,0,0,TOTAL,,654268,180616,,kanrv_airfoil_rtl.log
+airfoil,kanrv,rtl,0,301,0,0,SETUP,,17342,9463,,kanrv_airfoil_rtl.log
+toyfn,kanrv,rtl,0,600,0,0,TOTAL,,593404,184216,,kanrv_toyfn_rtl.log
+toyfn,kanrv,rtl,0,600,0,0,SETUP,,10807,5898,,kanrv_toyfn_rtl.log
+wine,kanrv,rtl,0,320,0,0,TOTAL,,712694,186576,,kanrv_wine_rtl.log
+wine,kanrv,rtl,0,320,0,0,SETUP,,18089,9871,,kanrv_wine_rtl.log
+airfoil,scalar_xif,rtl,0,301,0,0,TOTAL,,6836627,5221467,,scalar_xif_airfoil_rtl.log
+airfoil,scalar_xif,rtl,0,301,0,0,SETUP,,11,6,,scalar_xif_airfoil_rtl.log
+toyfn,scalar_xif,rtl,0,600,0,0,TOTAL,,6089712,4725993,,scalar_xif_toyfn_rtl.log
+toyfn,scalar_xif,rtl,0,600,0,0,SETUP,,11,6,,scalar_xif_toyfn_rtl.log
+wine,scalar_xif,rtl,0,320,0,0,TOTAL,,7822510,6029698,,scalar_xif_wine_rtl.log
+wine,scalar_xif,rtl,0,320,0,0,SETUP,,11,6,,scalar_xif_wine_rtl.log

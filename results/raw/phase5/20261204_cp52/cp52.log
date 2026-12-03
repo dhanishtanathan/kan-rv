@@ -1,0 +1,23 @@
+CP-5.2: identical scalar binaries on the base core and on core+FU; start-utc: 2026-12-03T19:07:49Z
+airfoil firmware md5 1b7af8d389aabf8519a0723660ba3b7d
+  tb=base KANRV bench=airfoil variant=scalar samples=301 mismatches=0
+  tb=base TOTAL cycles=6836626 instret=5221467
+  tb=base exit=0 wall_s=31.815131442
+  tb=kanfu KANRV bench=airfoil variant=scalar samples=301 mismatches=0
+  tb=kanfu TOTAL cycles=6836627 instret=5221467
+  tb=kanfu exit=0 wall_s=41.174035712
+wine firmware md5 e1cefecf22eadaba02a0e83b5e87f4b5
+  tb=base KANRV bench=wine variant=scalar samples=320 mismatches=0
+  tb=base TOTAL cycles=7822509 instret=6029698
+  tb=base exit=0 wall_s=41.659823676
+  tb=kanfu KANRV bench=wine variant=scalar samples=320 mismatches=0
+  tb=kanfu TOTAL cycles=7822510 instret=6029698
+  tb=kanfu exit=0 wall_s=58.569507548
+toyfn firmware md5 2d8cc7262b38849cb51290a8cb982509
+  tb=base KANRV bench=toyfn variant=scalar samples=600 mismatches=0
+  tb=base TOTAL cycles=6089711 instret=4725993
+  tb=base exit=0 wall_s=35.215340976
+  tb=kanfu KANRV bench=toyfn variant=scalar samples=600 mismatches=0
+  tb=kanfu TOTAL cycles=6089712 instret=4725993
+  tb=kanfu exit=0 wall_s=40.033871363
+end-utc: 2026-12-03T19:12:02Z

@@ -1,0 +1,6 @@
+[tb] loaded firmware: /home/dhanishta/build/kanrv/kernels/kanrv_airfoil_rtl.hex
+KANRV bench=airfoil variant=kanrv samples=301 mismatches=0
+TOTAL cycles=654268 instret=180616
+SETUP cycles=17342 instret=9463
+[tb] program exited: code=0 after 673430 cycles
+RUN variant=kanrv bench=airfoil target=rtl profile=0 limit=0 exit=0 wall_s=2.618615916

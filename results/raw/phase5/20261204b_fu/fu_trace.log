@@ -1,0 +1,32 @@
+start-utc: 2026-12-03T19:05:52Z
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/scripts/gen_fu_trace.py", line 34
+    self.fh.write(f"{f3} {isa.u32(a):x} {isa.u32(b):x} {isa.u32(rd):x}
+                  ^
+SyntaxError: unterminated f-string literal (detected at line 34)
+RESULT mode=trace file=/home/dhanishta/build/kanrv/traces/airfoil.trace wtab=1575 bas=0 edge=0 node=0 mismatches=0 sim_cycles=3155
+LATENCY op=kan.wtab n=1575 min=1 mean=1.000 max=1
+LATENCY op=kan.bas n=0 min=18446744073709551615 mean=-nan max=0
+LATENCY op=kan.edge n=0 min=18446744073709551615 mean=-nan max=0
+LATENCY op=kan.node n=0 min=18446744073709551615 mean=-nan max=0
+exit=0 wall_s=.029602597
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/scripts/gen_fu_trace.py", line 34
+    self.fh.write(f"{f3} {isa.u32(a):x} {isa.u32(b):x} {isa.u32(rd):x}
+                  ^
+SyntaxError: unterminated f-string literal (detected at line 34)
+RESULT mode=trace file=/home/dhanishta/build/kanrv/traces/wine.trace wtab=1643 bas=0 edge=0 node=0 mismatches=0 sim_cycles=3291
+LATENCY op=kan.wtab n=1643 min=1 mean=1.000 max=1
+LATENCY op=kan.bas n=0 min=18446744073709551615 mean=-nan max=0
+LATENCY op=kan.edge n=0 min=18446744073709551615 mean=-nan max=0
+LATENCY op=kan.node n=0 min=18446744073709551615 mean=-nan max=0
+exit=0 wall_s=.015090258
+  File "/mnt/c/Users/Lenovo/RISC-V KAN/scripts/gen_fu_trace.py", line 34
+    self.fh.write(f"{f3} {isa.u32(a):x} {isa.u32(b):x} {isa.u32(rd):x}
+                  ^
+SyntaxError: unterminated f-string literal (detected at line 34)
+RESULT mode=trace file=/home/dhanishta/build/kanrv/traces/toyfn.trace wtab=981 bas=0 edge=0 node=0 mismatches=0 sim_cycles=1967
+LATENCY op=kan.wtab n=981 min=1 mean=1.000 max=1
+LATENCY op=kan.bas n=0 min=18446744073709551615 mean=-nan max=0
+LATENCY op=kan.edge n=0 min=18446744073709551615 mean=-nan max=0
+LATENCY op=kan.node n=0 min=18446744073709551615 mean=-nan max=0
+exit=0 wall_s=.013932084
+end-utc: 2026-12-03T19:05:53Z

@@ -1,0 +1,74 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Fri Dec  4 00:40:57 2026
+| Host         : DESKTOP-1QF36OC running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file {C:\Users\Lenovo\RISC-V KAN\results\raw\phase5\20261204_vivado/core/util_routed_hier.rpt}
+| Design       : fpga_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|               Instance              |             Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| fpga_top                            |                          (top) |       4297 |       4297 |       0 |    0 | 2441 |      0 |      0 |          3 |
+|   (fpga_top)                        |                          (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   core_i                            |                  cv32e40x_core |       4297 |       4297 |       0 |    0 | 2441 |      0 |      0 |          3 |
+|     controller_i                    |            cv32e40x_controller |        275 |        275 |       0 |    0 |   13 |      0 |      0 |          0 |
+|       bypass_i                      |     cv32e40x_controller_bypass |          1 |          1 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       controller_fsm_i              |        cv32e40x_controller_fsm |        274 |        274 |       0 |    0 |   13 |      0 |      0 |          0 |
+|     cs_registers_i                  |          cv32e40x_cs_registers |        160 |        160 |       0 |    0 |  515 |      0 |      0 |          0 |
+|       (cs_registers_i)              |          cv32e40x_cs_registers |         35 |         35 |       0 |    0 |  220 |      0 |      0 |          0 |
+|       basic_mode_csrs.mcause_csr_i  |   cv32e40x_csr__parameterized2 |         12 |         12 |       0 |    0 |   12 |      0 |      0 |          0 |
+|       basic_mode_csrs.mie_csr_i     |   cv32e40x_csr__parameterized4 |         10 |         10 |       0 |    0 |   19 |      0 |      0 |          0 |
+|       basic_mode_csrs.mtvec_csr_i   |   cv32e40x_csr__parameterized3 |          0 |          0 |       0 |    0 |   26 |      0 |      0 |          0 |
+|       debug_triggers_i              |        cv32e40x_debug_triggers |         73 |         73 |       0 |    0 |   45 |      0 |      0 |          0 |
+|       gen_debug_csr.dcsr_csr_i      |   cv32e40x_csr__parameterized0 |          6 |          6 |       0 |    0 |    7 |      0 |      0 |          0 |
+|       gen_debug_csr.dpc_csr_i       |   cv32e40x_csr__parameterized1 |          0 |          0 |       0 |    0 |   31 |      0 |      0 |          0 |
+|       gen_debug_csr.dscratch0_csr_i |                   cv32e40x_csr |          2 |          2 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       gen_debug_csr.dscratch1_csr_i |                 cv32e40x_csr_0 |          0 |          0 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       jvt_csr_i                     |   cv32e40x_csr__parameterized5 |          1 |          1 |       0 |    0 |   26 |      0 |      0 |          0 |
+|       mepc_csr_i                    | cv32e40x_csr__parameterized1_1 |         18 |         18 |       0 |    0 |   31 |      0 |      0 |          0 |
+|       mscratch_csr_i                |                 cv32e40x_csr_2 |          1 |          1 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       mstatus_csr_i                 |   cv32e40x_csr__parameterized6 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |          0 |
+|     ex_stage_i                      |              cv32e40x_ex_stage |        707 |        707 |       0 |    0 |  284 |      0 |      0 |          3 |
+|       (ex_stage_i)                  |              cv32e40x_ex_stage |        446 |        446 |       0 |    0 |  141 |      0 |      0 |          0 |
+|       alu_i                         |                   cv32e40x_alu |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       div.div_i                     |                   cv32e40x_div |        175 |        175 |       0 |    0 |  108 |      0 |      0 |          0 |
+|       mul.mult_i                    |                  cv32e40x_mult |         86 |         86 |       0 |    0 |   35 |      0 |      0 |          3 |
+|     id_stage_i                      |              cv32e40x_id_stage |       1485 |       1485 |       0 |    0 |  238 |      0 |      0 |          0 |
+|       (id_stage_i)                  |              cv32e40x_id_stage |       1469 |       1469 |       0 |    0 |  238 |      0 |      0 |          0 |
+|       cv32e40x_pc_target_i          |             cv32e40x_pc_target |         16 |         16 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     if_stage_i                      |              cv32e40x_if_stage |        891 |        891 |       0 |    0 |  338 |      0 |      0 |          0 |
+|       (if_stage_i)                  |              cv32e40x_if_stage |        247 |        247 |       0 |    0 |  110 |      0 |      0 |          0 |
+|       gen_seq.sequencer_i           |             cv32e40x_sequencer |         29 |         29 |       0 |    0 |    7 |      0 |      0 |          0 |
+|       instruction_obi_i             |   cv32e40x_instr_obi_interface |         16 |         16 |       0 |    0 |   31 |      0 |      0 |          0 |
+|       mpu_i                         |                   cv32e40x_mpu |          7 |          7 |       0 |    0 |    2 |      0 |      0 |          0 |
+|       prefetch_unit_i               |         cv32e40x_prefetch_unit |        595 |        595 |       0 |    0 |  188 |      0 |      0 |          0 |
+|     load_store_unit_i               |       cv32e40x_load_store_unit |        202 |        202 |       0 |    0 |   53 |      0 |      0 |          0 |
+|       (load_store_unit_i)           |       cv32e40x_load_store_unit |        164 |        164 |       0 |    0 |   41 |      0 |      0 |          0 |
+|       align_check_i                 |           cv32e40x_align_check |         11 |         11 |       0 |    0 |    3 |      0 |      0 |          0 |
+|       gen_wpt.wpt_i                 |                   cv32e40x_wpt |          9 |          9 |       0 |    0 |    4 |      0 |      0 |          0 |
+|       mpu_i                         |   cv32e40x_mpu__parameterized0 |         17 |         17 |       0 |    0 |    3 |      0 |      0 |          0 |
+|       response_filter_i             |   cv32e40x_lsu_response_filter |          2 |          2 |       0 |    0 |    2 |      0 |      0 |          0 |
+|     register_file_wrapper_i         | cv32e40x_register_file_wrapper |        597 |        597 |       0 |    0 |  992 |      0 |      0 |          0 |
+|       register_file_i               |         cv32e40x_register_file |        597 |        597 |       0 |    0 |  992 |      0 |      0 |          0 |
+|     sleep_unit_i                    |            cv32e40x_sleep_unit |          2 |          2 |       0 |    0 |    2 |      0 |      0 |          0 |
+|       (sleep_unit_i)                |            cv32e40x_sleep_unit |          2 |          2 |       0 |    0 |    2 |      0 |      0 |          0 |
+|       core_clock_gate_i             |            cv32e40x_clock_gate |          1 |          1 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     wb_stage_i                      |              cv32e40x_wb_stage |          3 |          3 |       0 |    0 |    6 |      0 |      0 |          0 |
++-------------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

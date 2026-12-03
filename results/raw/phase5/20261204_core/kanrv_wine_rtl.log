@@ -1,0 +1,6 @@
+[tb] loaded firmware: /home/dhanishta/build/kanrv/kernels/kanrv_wine_rtl.hex
+KANRV bench=wine variant=kanrv samples=320 mismatches=0
+TOTAL cycles=712694 instret=186576
+SETUP cycles=18089 instret=9871
+[tb] program exited: code=0 after 732583 cycles
+RUN variant=kanrv bench=wine target=rtl profile=0 limit=0 exit=0 wall_s=2.917336905

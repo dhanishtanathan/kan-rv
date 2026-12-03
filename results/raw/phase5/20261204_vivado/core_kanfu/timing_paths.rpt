@@ -1,0 +1,1027 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Fri Dec  4 00:46:54 2026
+| Host         : DESKTOP-1QF36OC running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 5 -file {C:\Users\Lenovo\RISC-V KAN\results\raw\phase5\20261204_vivado/core_kanfu/timing_paths.rpt}
+| Design       : fpga_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -12.880ns  (required time - arrival time)
+  Source:                 g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+                            (rising edge-triggered cell FDPE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        32.827ns  (logic 18.390ns (56.021%)  route 14.437ns (43.979%))
+  Logic Levels:           58  (CARRY4=39 DSP48E1=2 LUT2=5 LUT4=2 LUT5=1 LUT6=9)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.973     0.973    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X29Y5          FDPE                                         r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y5          FDPE (Prop_fdpe_C_Q)         0.456     1.429 r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/Q
+                         net (fo=28, routed)          1.185     2.614    g_kanfu.kanfu_i/fu_i/m_q_reg_n_0_[0]
+    SLICE_X29Y5          LUT6 (Prop_lut6_I0_O)        0.124     2.738 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115/O
+                         net (fo=3, routed)           0.733     3.472    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115_n_0
+    SLICE_X27Y3          LUT6 (Prop_lut6_I5_O)        0.124     3.596 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121/O
+                         net (fo=1, routed)           0.497     4.093    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121_n_0
+    SLICE_X26Y4          CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     4.600 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110/CO[3]
+                         net (fo=1, routed)           0.000     4.600    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110_n_0
+    SLICE_X26Y5          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.714 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97/CO[3]
+                         net (fo=1, routed)           0.000     4.714    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97_n_0
+    SLICE_X26Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.828 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84/CO[3]
+                         net (fo=1, routed)           0.000     4.828    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84_n_0
+    SLICE_X26Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.942 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_70/CO[3]
+                         net (fo=1, routed)           0.749     5.690    g_kanfu.kanfu_i/fu_i/tvalid12_in
+    SLICE_X27Y3          LUT6 (Prop_lut6_I4_O)        0.124     5.814 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_35/O
+                         net (fo=43, routed)          0.536     6.350    g_kanfu.kanfu_i/fu_i/tvalid
+    SLICE_X31Y3          LUT6 (Prop_lut6_I0_O)        0.124     6.474 r  g_kanfu.kanfu_i/fu_i/mul_p_i_275/O
+                         net (fo=96, routed)          0.899     7.373    g_kanfu.kanfu_i/fu_i/sel0[0]
+    SLICE_X24Y5          LUT6 (Prop_lut6_I2_O)        0.124     7.497 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_165/O
+                         net (fo=1, routed)           0.807     8.305    g_kanfu.kanfu_i/fu_i/mul_p__1_i_165_n_0
+    SLICE_X25Y5          LUT6 (Prop_lut6_I1_O)        0.124     8.429 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_133/O
+                         net (fo=2, routed)           0.714     9.142    g_kanfu.kanfu_i/fu_i/kreg[7]
+    SLICE_X20Y6          LUT2 (Prop_lut2_I1_O)        0.124     9.266 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_109/O
+                         net (fo=1, routed)           0.000     9.266    g_kanfu.kanfu_i/fu_i/mul_p__1_i_109_n_0
+    SLICE_X20Y6          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     9.667 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_74/CO[3]
+                         net (fo=1, routed)           0.000     9.667    g_kanfu.kanfu_i/fu_i/mul_p__1_i_74_n_0
+    SLICE_X20Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.781 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_72/CO[3]
+                         net (fo=1, routed)           0.000     9.781    g_kanfu.kanfu_i/fu_i/mul_p__1_i_72_n_0
+    SLICE_X20Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.895 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_70/CO[3]
+                         net (fo=1, routed)           0.000     9.895    g_kanfu.kanfu_i/fu_i/mul_p__1_i_70_n_0
+    SLICE_X20Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.009 r  g_kanfu.kanfu_i/fu_i/mul_p_i_144/CO[3]
+                         net (fo=1, routed)           0.000    10.009    g_kanfu.kanfu_i/fu_i/mul_p_i_144_n_0
+    SLICE_X20Y10         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    10.231 r  g_kanfu.kanfu_i/fu_i/mul_p_i_142/O[0]
+                         net (fo=1, routed)           0.455    10.686    g_kanfu.kanfu_i/fu_i/mul_p_i_142_n_7
+    SLICE_X18Y8          LUT6 (Prop_lut6_I4_O)        0.299    10.985 r  g_kanfu.kanfu_i/fu_i/mul_p_i_77/O
+                         net (fo=1, routed)           0.414    11.399    g_kanfu.kanfu_i/fu_i/mul_p_i_77_n_0
+    SLICE_X16Y9          LUT6 (Prop_lut6_I2_O)        0.124    11.523 r  g_kanfu.kanfu_i/fu_i/mul_p_i_14/O
+                         net (fo=2, routed)           0.777    12.299    g_kanfu.kanfu_i/fu_i/A[3]
+    DSP48_X0Y4           DSP48E1 (Prop_dsp48e1_B[3]_PCOUT[47])
+                                                      3.851    16.150 r  g_kanfu.kanfu_i/fu_i/mul_p/PCOUT[47]
+                         net (fo=1, routed)           0.002    16.152    g_kanfu.kanfu_i/fu_i/mul_p_n_106
+    DSP48_X0Y5           DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    17.670 r  g_kanfu.kanfu_i/fu_i/mul_p__0/P[0]
+                         net (fo=1, routed)           0.800    18.470    g_kanfu.kanfu_i/fu_i/mul_p__0_n_105
+    SLICE_X12Y8          LUT2 (Prop_lut2_I1_O)        0.124    18.594 r  g_kanfu.kanfu_i/fu_i/u_q[21]_i_4/O
+                         net (fo=1, routed)           0.000    18.594    g_kanfu.kanfu_i/fu_i/u_q[21]_i_4_n_0
+    SLICE_X12Y8          CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    18.974 r  g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    18.974    g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2_n_0
+    SLICE_X12Y9          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315    19.289 r  g_kanfu.kanfu_i/fu_i/u_q_reg[25]_i_2/O[3]
+                         net (fo=4, routed)           0.529    19.818    g_kanfu.kanfu_i/fu_i/mul_p__3[39]
+    SLICE_X13Y10         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.857    20.675 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.675    g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2_n_0
+    SLICE_X13Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.789 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.789    g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2_n_0
+    SLICE_X13Y12         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.903 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    20.903    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5_n_0
+    SLICE_X13Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.017 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54/CO[3]
+                         net (fo=1, routed)           0.000    21.017    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54_n_0
+    SLICE_X13Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.131 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37/CO[3]
+                         net (fo=1, routed)           0.000    21.131    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37_n_0
+    SLICE_X13Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.245 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20/CO[3]
+                         net (fo=1, routed)           0.000    21.245    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20_n_0
+    SLICE_X13Y16         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    21.558 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_9/O[3]
+                         net (fo=40, routed)          1.089    22.646    g_kanfu.kanfu_i/fu_i/rnd0_return0[65]
+    SLICE_X14Y7          LUT2 (Prop_lut2_I1_O)        0.306    22.952 r  g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35/O
+                         net (fo=1, routed)           0.000    22.952    g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35_n_0
+    SLICE_X14Y7          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.485 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    23.485    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15_n_0
+    SLICE_X14Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    23.602 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    23.602    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6_n_0
+    SLICE_X14Y9          CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229    23.831 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_3/CO[2]
+                         net (fo=64, routed)          0.760    24.592    g_kanfu.kanfu_i/fu_i/sat3201
+    SLICE_X15Y5          LUT4 (Prop_lut4_I3_O)        0.310    24.902 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42/O
+                         net (fo=1, routed)           0.000    24.902    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42_n_0
+    SLICE_X15Y5          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    25.452 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27/CO[3]
+                         net (fo=1, routed)           0.000    25.452    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27_n_0
+    SLICE_X15Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.566 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.566    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13_n_0
+    SLICE_X15Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.680 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.680    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13_n_0
+    SLICE_X15Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.794 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.794    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13_n_0
+    SLICE_X15Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.908 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.908    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13_n_0
+    SLICE_X15Y10         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.022 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.022    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13_n_0
+    SLICE_X15Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.136 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.136    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13_n_0
+    SLICE_X15Y12         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    26.449 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30/O[3]
+                         net (fo=5, routed)           0.817    27.266    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30_n_4
+    SLICE_X14Y17         LUT2 (Prop_lut2_I0_O)        0.306    27.572 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42/O
+                         net (fo=1, routed)           0.000    27.572    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.458    28.030 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29/CO[1]
+                         net (fo=32, routed)          0.795    28.825    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29_n_2
+    SLICE_X15Y14         LUT4 (Prop_lut4_I3_O)        0.332    29.157 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17/O
+                         net (fo=1, routed)           0.000    29.157    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17_n_0
+    SLICE_X15Y14         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    29.707 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    29.707    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.821 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.821    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4_n_0
+    SLICE_X15Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.935 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.935    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4_n_0
+    SLICE_X15Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.049 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.049    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4_n_0
+    SLICE_X15Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.163 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.163    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4_n_0
+    SLICE_X15Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.277 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.277    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4_n_0
+    SLICE_X15Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.391 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.391    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4_n_0
+    SLICE_X15Y21         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    30.704 f  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8/O[3]
+                         net (fo=5, routed)           0.752    31.456    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8_n_4
+    SLICE_X15Y24         LUT2 (Prop_lut2_I1_O)        0.306    31.762 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14/O
+                         net (fo=1, routed)           0.000    31.762    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14_n_0
+    SLICE_X15Y24         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.457    32.219 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7/CO[1]
+                         net (fo=32, routed)          0.723    32.942    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7_n_2
+    SLICE_X20Y20         LUT5 (Prop_lut5_I4_O)        0.329    33.271 r  g_kanfu.kanfu_i/fu_i/rsp_q[27]_i_2_comp/O
+                         net (fo=1, routed)           0.405    33.676    g_kanfu.kanfu_i/fu_i/rsp_q[27]_i_2_n_0
+    SLICE_X21Y21         LUT6 (Prop_lut6_I3_O)        0.124    33.800 r  g_kanfu.kanfu_i/fu_i/rsp_q[27]_i_1_comp/O
+                         net (fo=1, routed)           0.000    33.800    g_kanfu.kanfu_i/fu_i/rsp_q[27]
+    SLICE_X21Y21         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.924    20.924    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X21Y21         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]/C
+                         clock pessimism              0.000    20.924    
+                         clock uncertainty           -0.035    20.889    
+    SLICE_X21Y21         FDCE (Setup_fdce_C_D)        0.031    20.920    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]
+  -------------------------------------------------------------------
+                         required time                         20.920    
+                         arrival time                         -33.800    
+  -------------------------------------------------------------------
+                         slack                                -12.880    
+
+Slack (VIOLATED) :        -12.835ns  (required time - arrival time)
+  Source:                 g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+                            (rising edge-triggered cell FDPE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            g_kanfu.kanfu_i/fu_i/rsp_q_reg[14]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        32.830ns  (logic 18.390ns (56.016%)  route 14.440ns (43.984%))
+  Logic Levels:           58  (CARRY4=39 DSP48E1=2 LUT2=5 LUT4=2 LUT5=1 LUT6=9)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.973     0.973    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X29Y5          FDPE                                         r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y5          FDPE (Prop_fdpe_C_Q)         0.456     1.429 r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/Q
+                         net (fo=28, routed)          1.185     2.614    g_kanfu.kanfu_i/fu_i/m_q_reg_n_0_[0]
+    SLICE_X29Y5          LUT6 (Prop_lut6_I0_O)        0.124     2.738 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115/O
+                         net (fo=3, routed)           0.733     3.472    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115_n_0
+    SLICE_X27Y3          LUT6 (Prop_lut6_I5_O)        0.124     3.596 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121/O
+                         net (fo=1, routed)           0.497     4.093    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121_n_0
+    SLICE_X26Y4          CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     4.600 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110/CO[3]
+                         net (fo=1, routed)           0.000     4.600    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110_n_0
+    SLICE_X26Y5          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.714 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97/CO[3]
+                         net (fo=1, routed)           0.000     4.714    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97_n_0
+    SLICE_X26Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.828 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84/CO[3]
+                         net (fo=1, routed)           0.000     4.828    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84_n_0
+    SLICE_X26Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.942 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_70/CO[3]
+                         net (fo=1, routed)           0.749     5.690    g_kanfu.kanfu_i/fu_i/tvalid12_in
+    SLICE_X27Y3          LUT6 (Prop_lut6_I4_O)        0.124     5.814 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_35/O
+                         net (fo=43, routed)          0.536     6.350    g_kanfu.kanfu_i/fu_i/tvalid
+    SLICE_X31Y3          LUT6 (Prop_lut6_I0_O)        0.124     6.474 r  g_kanfu.kanfu_i/fu_i/mul_p_i_275/O
+                         net (fo=96, routed)          0.899     7.373    g_kanfu.kanfu_i/fu_i/sel0[0]
+    SLICE_X24Y5          LUT6 (Prop_lut6_I2_O)        0.124     7.497 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_165/O
+                         net (fo=1, routed)           0.807     8.305    g_kanfu.kanfu_i/fu_i/mul_p__1_i_165_n_0
+    SLICE_X25Y5          LUT6 (Prop_lut6_I1_O)        0.124     8.429 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_133/O
+                         net (fo=2, routed)           0.714     9.142    g_kanfu.kanfu_i/fu_i/kreg[7]
+    SLICE_X20Y6          LUT2 (Prop_lut2_I1_O)        0.124     9.266 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_109/O
+                         net (fo=1, routed)           0.000     9.266    g_kanfu.kanfu_i/fu_i/mul_p__1_i_109_n_0
+    SLICE_X20Y6          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     9.667 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_74/CO[3]
+                         net (fo=1, routed)           0.000     9.667    g_kanfu.kanfu_i/fu_i/mul_p__1_i_74_n_0
+    SLICE_X20Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.781 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_72/CO[3]
+                         net (fo=1, routed)           0.000     9.781    g_kanfu.kanfu_i/fu_i/mul_p__1_i_72_n_0
+    SLICE_X20Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.895 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_70/CO[3]
+                         net (fo=1, routed)           0.000     9.895    g_kanfu.kanfu_i/fu_i/mul_p__1_i_70_n_0
+    SLICE_X20Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.009 r  g_kanfu.kanfu_i/fu_i/mul_p_i_144/CO[3]
+                         net (fo=1, routed)           0.000    10.009    g_kanfu.kanfu_i/fu_i/mul_p_i_144_n_0
+    SLICE_X20Y10         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    10.231 r  g_kanfu.kanfu_i/fu_i/mul_p_i_142/O[0]
+                         net (fo=1, routed)           0.455    10.686    g_kanfu.kanfu_i/fu_i/mul_p_i_142_n_7
+    SLICE_X18Y8          LUT6 (Prop_lut6_I4_O)        0.299    10.985 r  g_kanfu.kanfu_i/fu_i/mul_p_i_77/O
+                         net (fo=1, routed)           0.414    11.399    g_kanfu.kanfu_i/fu_i/mul_p_i_77_n_0
+    SLICE_X16Y9          LUT6 (Prop_lut6_I2_O)        0.124    11.523 r  g_kanfu.kanfu_i/fu_i/mul_p_i_14/O
+                         net (fo=2, routed)           0.777    12.299    g_kanfu.kanfu_i/fu_i/A[3]
+    DSP48_X0Y4           DSP48E1 (Prop_dsp48e1_B[3]_PCOUT[47])
+                                                      3.851    16.150 r  g_kanfu.kanfu_i/fu_i/mul_p/PCOUT[47]
+                         net (fo=1, routed)           0.002    16.152    g_kanfu.kanfu_i/fu_i/mul_p_n_106
+    DSP48_X0Y5           DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    17.670 r  g_kanfu.kanfu_i/fu_i/mul_p__0/P[0]
+                         net (fo=1, routed)           0.800    18.470    g_kanfu.kanfu_i/fu_i/mul_p__0_n_105
+    SLICE_X12Y8          LUT2 (Prop_lut2_I1_O)        0.124    18.594 r  g_kanfu.kanfu_i/fu_i/u_q[21]_i_4/O
+                         net (fo=1, routed)           0.000    18.594    g_kanfu.kanfu_i/fu_i/u_q[21]_i_4_n_0
+    SLICE_X12Y8          CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    18.974 r  g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    18.974    g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2_n_0
+    SLICE_X12Y9          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315    19.289 r  g_kanfu.kanfu_i/fu_i/u_q_reg[25]_i_2/O[3]
+                         net (fo=4, routed)           0.529    19.818    g_kanfu.kanfu_i/fu_i/mul_p__3[39]
+    SLICE_X13Y10         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.857    20.675 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.675    g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2_n_0
+    SLICE_X13Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.789 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.789    g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2_n_0
+    SLICE_X13Y12         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.903 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    20.903    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5_n_0
+    SLICE_X13Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.017 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54/CO[3]
+                         net (fo=1, routed)           0.000    21.017    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54_n_0
+    SLICE_X13Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.131 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37/CO[3]
+                         net (fo=1, routed)           0.000    21.131    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37_n_0
+    SLICE_X13Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.245 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20/CO[3]
+                         net (fo=1, routed)           0.000    21.245    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20_n_0
+    SLICE_X13Y16         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    21.558 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_9/O[3]
+                         net (fo=40, routed)          1.089    22.646    g_kanfu.kanfu_i/fu_i/rnd0_return0[65]
+    SLICE_X14Y7          LUT2 (Prop_lut2_I1_O)        0.306    22.952 r  g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35/O
+                         net (fo=1, routed)           0.000    22.952    g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35_n_0
+    SLICE_X14Y7          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.485 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    23.485    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15_n_0
+    SLICE_X14Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    23.602 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    23.602    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6_n_0
+    SLICE_X14Y9          CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229    23.831 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_3/CO[2]
+                         net (fo=64, routed)          0.760    24.592    g_kanfu.kanfu_i/fu_i/sat3201
+    SLICE_X15Y5          LUT4 (Prop_lut4_I3_O)        0.310    24.902 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42/O
+                         net (fo=1, routed)           0.000    24.902    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42_n_0
+    SLICE_X15Y5          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    25.452 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27/CO[3]
+                         net (fo=1, routed)           0.000    25.452    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27_n_0
+    SLICE_X15Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.566 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.566    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13_n_0
+    SLICE_X15Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.680 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.680    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13_n_0
+    SLICE_X15Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.794 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.794    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13_n_0
+    SLICE_X15Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.908 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.908    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13_n_0
+    SLICE_X15Y10         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.022 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.022    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13_n_0
+    SLICE_X15Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.136 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.136    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13_n_0
+    SLICE_X15Y12         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    26.449 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30/O[3]
+                         net (fo=5, routed)           0.817    27.266    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30_n_4
+    SLICE_X14Y17         LUT2 (Prop_lut2_I0_O)        0.306    27.572 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42/O
+                         net (fo=1, routed)           0.000    27.572    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.458    28.030 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29/CO[1]
+                         net (fo=32, routed)          0.795    28.825    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29_n_2
+    SLICE_X15Y14         LUT4 (Prop_lut4_I3_O)        0.332    29.157 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17/O
+                         net (fo=1, routed)           0.000    29.157    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17_n_0
+    SLICE_X15Y14         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    29.707 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    29.707    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.821 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.821    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4_n_0
+    SLICE_X15Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.935 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.935    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4_n_0
+    SLICE_X15Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.049 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.049    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4_n_0
+    SLICE_X15Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.163 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.163    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4_n_0
+    SLICE_X15Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.277 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.277    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4_n_0
+    SLICE_X15Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.391 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.391    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4_n_0
+    SLICE_X15Y21         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    30.704 f  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8/O[3]
+                         net (fo=5, routed)           0.752    31.456    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8_n_4
+    SLICE_X15Y24         LUT2 (Prop_lut2_I1_O)        0.306    31.762 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14/O
+                         net (fo=1, routed)           0.000    31.762    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14_n_0
+    SLICE_X15Y24         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.457    32.219 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7/CO[1]
+                         net (fo=32, routed)          0.970    33.189    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7_n_2
+    SLICE_X12Y17         LUT5 (Prop_lut5_I4_O)        0.329    33.518 r  g_kanfu.kanfu_i/fu_i/rsp_q[14]_i_2_comp/O
+                         net (fo=1, routed)           0.161    33.679    g_kanfu.kanfu_i/fu_i/rsp_q[14]_i_2_n_0
+    SLICE_X12Y17         LUT6 (Prop_lut6_I3_O)        0.124    33.803 r  g_kanfu.kanfu_i/fu_i/rsp_q[14]_i_1_comp/O
+                         net (fo=1, routed)           0.000    33.803    g_kanfu.kanfu_i/fu_i/rsp_q[14]
+    SLICE_X12Y17         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.924    20.924    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X12Y17         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[14]/C
+                         clock pessimism              0.000    20.924    
+                         clock uncertainty           -0.035    20.889    
+    SLICE_X12Y17         FDCE (Setup_fdce_C_D)        0.079    20.968    g_kanfu.kanfu_i/fu_i/rsp_q_reg[14]
+  -------------------------------------------------------------------
+                         required time                         20.968    
+                         arrival time                         -33.803    
+  -------------------------------------------------------------------
+                         slack                                -12.835    
+
+Slack (VIOLATED) :        -12.823ns  (required time - arrival time)
+  Source:                 g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+                            (rising edge-triggered cell FDPE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            g_kanfu.kanfu_i/fu_i/rsp_q_reg[8]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        32.770ns  (logic 18.390ns (56.118%)  route 14.380ns (43.882%))
+  Logic Levels:           58  (CARRY4=39 DSP48E1=2 LUT2=5 LUT4=2 LUT6=10)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.973     0.973    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X29Y5          FDPE                                         r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y5          FDPE (Prop_fdpe_C_Q)         0.456     1.429 r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/Q
+                         net (fo=28, routed)          1.185     2.614    g_kanfu.kanfu_i/fu_i/m_q_reg_n_0_[0]
+    SLICE_X29Y5          LUT6 (Prop_lut6_I0_O)        0.124     2.738 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115/O
+                         net (fo=3, routed)           0.733     3.472    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115_n_0
+    SLICE_X27Y3          LUT6 (Prop_lut6_I5_O)        0.124     3.596 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121/O
+                         net (fo=1, routed)           0.497     4.093    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121_n_0
+    SLICE_X26Y4          CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     4.600 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110/CO[3]
+                         net (fo=1, routed)           0.000     4.600    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110_n_0
+    SLICE_X26Y5          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.714 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97/CO[3]
+                         net (fo=1, routed)           0.000     4.714    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97_n_0
+    SLICE_X26Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.828 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84/CO[3]
+                         net (fo=1, routed)           0.000     4.828    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84_n_0
+    SLICE_X26Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.942 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_70/CO[3]
+                         net (fo=1, routed)           0.749     5.690    g_kanfu.kanfu_i/fu_i/tvalid12_in
+    SLICE_X27Y3          LUT6 (Prop_lut6_I4_O)        0.124     5.814 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_35/O
+                         net (fo=43, routed)          0.536     6.350    g_kanfu.kanfu_i/fu_i/tvalid
+    SLICE_X31Y3          LUT6 (Prop_lut6_I0_O)        0.124     6.474 r  g_kanfu.kanfu_i/fu_i/mul_p_i_275/O
+                         net (fo=96, routed)          0.899     7.373    g_kanfu.kanfu_i/fu_i/sel0[0]
+    SLICE_X24Y5          LUT6 (Prop_lut6_I2_O)        0.124     7.497 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_165/O
+                         net (fo=1, routed)           0.807     8.305    g_kanfu.kanfu_i/fu_i/mul_p__1_i_165_n_0
+    SLICE_X25Y5          LUT6 (Prop_lut6_I1_O)        0.124     8.429 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_133/O
+                         net (fo=2, routed)           0.714     9.142    g_kanfu.kanfu_i/fu_i/kreg[7]
+    SLICE_X20Y6          LUT2 (Prop_lut2_I1_O)        0.124     9.266 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_109/O
+                         net (fo=1, routed)           0.000     9.266    g_kanfu.kanfu_i/fu_i/mul_p__1_i_109_n_0
+    SLICE_X20Y6          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     9.667 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_74/CO[3]
+                         net (fo=1, routed)           0.000     9.667    g_kanfu.kanfu_i/fu_i/mul_p__1_i_74_n_0
+    SLICE_X20Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.781 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_72/CO[3]
+                         net (fo=1, routed)           0.000     9.781    g_kanfu.kanfu_i/fu_i/mul_p__1_i_72_n_0
+    SLICE_X20Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.895 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_70/CO[3]
+                         net (fo=1, routed)           0.000     9.895    g_kanfu.kanfu_i/fu_i/mul_p__1_i_70_n_0
+    SLICE_X20Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.009 r  g_kanfu.kanfu_i/fu_i/mul_p_i_144/CO[3]
+                         net (fo=1, routed)           0.000    10.009    g_kanfu.kanfu_i/fu_i/mul_p_i_144_n_0
+    SLICE_X20Y10         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    10.231 r  g_kanfu.kanfu_i/fu_i/mul_p_i_142/O[0]
+                         net (fo=1, routed)           0.455    10.686    g_kanfu.kanfu_i/fu_i/mul_p_i_142_n_7
+    SLICE_X18Y8          LUT6 (Prop_lut6_I4_O)        0.299    10.985 r  g_kanfu.kanfu_i/fu_i/mul_p_i_77/O
+                         net (fo=1, routed)           0.414    11.399    g_kanfu.kanfu_i/fu_i/mul_p_i_77_n_0
+    SLICE_X16Y9          LUT6 (Prop_lut6_I2_O)        0.124    11.523 r  g_kanfu.kanfu_i/fu_i/mul_p_i_14/O
+                         net (fo=2, routed)           0.777    12.299    g_kanfu.kanfu_i/fu_i/A[3]
+    DSP48_X0Y4           DSP48E1 (Prop_dsp48e1_B[3]_PCOUT[47])
+                                                      3.851    16.150 r  g_kanfu.kanfu_i/fu_i/mul_p/PCOUT[47]
+                         net (fo=1, routed)           0.002    16.152    g_kanfu.kanfu_i/fu_i/mul_p_n_106
+    DSP48_X0Y5           DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    17.670 r  g_kanfu.kanfu_i/fu_i/mul_p__0/P[0]
+                         net (fo=1, routed)           0.800    18.470    g_kanfu.kanfu_i/fu_i/mul_p__0_n_105
+    SLICE_X12Y8          LUT2 (Prop_lut2_I1_O)        0.124    18.594 r  g_kanfu.kanfu_i/fu_i/u_q[21]_i_4/O
+                         net (fo=1, routed)           0.000    18.594    g_kanfu.kanfu_i/fu_i/u_q[21]_i_4_n_0
+    SLICE_X12Y8          CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    18.974 r  g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    18.974    g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2_n_0
+    SLICE_X12Y9          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315    19.289 r  g_kanfu.kanfu_i/fu_i/u_q_reg[25]_i_2/O[3]
+                         net (fo=4, routed)           0.529    19.818    g_kanfu.kanfu_i/fu_i/mul_p__3[39]
+    SLICE_X13Y10         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.857    20.675 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.675    g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2_n_0
+    SLICE_X13Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.789 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.789    g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2_n_0
+    SLICE_X13Y12         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.903 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    20.903    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5_n_0
+    SLICE_X13Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.017 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54/CO[3]
+                         net (fo=1, routed)           0.000    21.017    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54_n_0
+    SLICE_X13Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.131 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37/CO[3]
+                         net (fo=1, routed)           0.000    21.131    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37_n_0
+    SLICE_X13Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.245 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20/CO[3]
+                         net (fo=1, routed)           0.000    21.245    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20_n_0
+    SLICE_X13Y16         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    21.558 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_9/O[3]
+                         net (fo=40, routed)          1.089    22.646    g_kanfu.kanfu_i/fu_i/rnd0_return0[65]
+    SLICE_X14Y7          LUT2 (Prop_lut2_I1_O)        0.306    22.952 r  g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35/O
+                         net (fo=1, routed)           0.000    22.952    g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35_n_0
+    SLICE_X14Y7          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.485 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    23.485    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15_n_0
+    SLICE_X14Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    23.602 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    23.602    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6_n_0
+    SLICE_X14Y9          CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229    23.831 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_3/CO[2]
+                         net (fo=64, routed)          0.760    24.592    g_kanfu.kanfu_i/fu_i/sat3201
+    SLICE_X15Y5          LUT4 (Prop_lut4_I3_O)        0.310    24.902 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42/O
+                         net (fo=1, routed)           0.000    24.902    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42_n_0
+    SLICE_X15Y5          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    25.452 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27/CO[3]
+                         net (fo=1, routed)           0.000    25.452    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27_n_0
+    SLICE_X15Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.566 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.566    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13_n_0
+    SLICE_X15Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.680 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.680    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13_n_0
+    SLICE_X15Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.794 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.794    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13_n_0
+    SLICE_X15Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.908 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.908    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13_n_0
+    SLICE_X15Y10         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.022 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.022    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13_n_0
+    SLICE_X15Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.136 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.136    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13_n_0
+    SLICE_X15Y12         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    26.449 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30/O[3]
+                         net (fo=5, routed)           0.817    27.266    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30_n_4
+    SLICE_X14Y17         LUT2 (Prop_lut2_I0_O)        0.306    27.572 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42/O
+                         net (fo=1, routed)           0.000    27.572    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.458    28.030 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29/CO[1]
+                         net (fo=32, routed)          0.795    28.825    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29_n_2
+    SLICE_X15Y14         LUT4 (Prop_lut4_I3_O)        0.332    29.157 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17/O
+                         net (fo=1, routed)           0.000    29.157    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17_n_0
+    SLICE_X15Y14         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    29.707 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    29.707    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.821 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.821    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4_n_0
+    SLICE_X15Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.935 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.935    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4_n_0
+    SLICE_X15Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.049 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.049    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4_n_0
+    SLICE_X15Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.163 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.163    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4_n_0
+    SLICE_X15Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.277 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.277    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4_n_0
+    SLICE_X15Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.391 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.391    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4_n_0
+    SLICE_X15Y21         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    30.704 f  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8/O[3]
+                         net (fo=5, routed)           0.752    31.456    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8_n_4
+    SLICE_X15Y24         LUT2 (Prop_lut2_I1_O)        0.306    31.762 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14/O
+                         net (fo=1, routed)           0.000    31.762    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14_n_0
+    SLICE_X15Y24         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.457    32.219 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7/CO[1]
+                         net (fo=32, routed)          0.920    33.139    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7_n_2
+    SLICE_X21Y19         LUT6 (Prop_lut6_I4_O)        0.329    33.468 r  g_kanfu.kanfu_i/fu_i/rsp_q[8]_i_2/O
+                         net (fo=1, routed)           0.151    33.619    g_kanfu.kanfu_i/fu_i/rsp_q[8]_i_2_n_0
+    SLICE_X21Y19         LUT6 (Prop_lut6_I3_O)        0.124    33.743 r  g_kanfu.kanfu_i/fu_i/rsp_q[8]_i_1/O
+                         net (fo=1, routed)           0.000    33.743    g_kanfu.kanfu_i/fu_i/rsp_q[8]
+    SLICE_X21Y19         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.924    20.924    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X21Y19         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[8]/C
+                         clock pessimism              0.000    20.924    
+                         clock uncertainty           -0.035    20.889    
+    SLICE_X21Y19         FDCE (Setup_fdce_C_D)        0.031    20.920    g_kanfu.kanfu_i/fu_i/rsp_q_reg[8]
+  -------------------------------------------------------------------
+                         required time                         20.920    
+                         arrival time                         -33.743    
+  -------------------------------------------------------------------
+                         slack                                -12.823    
+
+Slack (VIOLATED) :        -12.818ns  (required time - arrival time)
+  Source:                 g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+                            (rising edge-triggered cell FDPE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            g_kanfu.kanfu_i/fu_i/rsp_q_reg[28]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        32.763ns  (logic 18.390ns (56.130%)  route 14.373ns (43.870%))
+  Logic Levels:           58  (CARRY4=39 DSP48E1=2 LUT2=5 LUT4=2 LUT6=10)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.973     0.973    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X29Y5          FDPE                                         r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y5          FDPE (Prop_fdpe_C_Q)         0.456     1.429 r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/Q
+                         net (fo=28, routed)          1.185     2.614    g_kanfu.kanfu_i/fu_i/m_q_reg_n_0_[0]
+    SLICE_X29Y5          LUT6 (Prop_lut6_I0_O)        0.124     2.738 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115/O
+                         net (fo=3, routed)           0.733     3.472    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115_n_0
+    SLICE_X27Y3          LUT6 (Prop_lut6_I5_O)        0.124     3.596 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121/O
+                         net (fo=1, routed)           0.497     4.093    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121_n_0
+    SLICE_X26Y4          CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     4.600 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110/CO[3]
+                         net (fo=1, routed)           0.000     4.600    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110_n_0
+    SLICE_X26Y5          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.714 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97/CO[3]
+                         net (fo=1, routed)           0.000     4.714    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97_n_0
+    SLICE_X26Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.828 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84/CO[3]
+                         net (fo=1, routed)           0.000     4.828    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84_n_0
+    SLICE_X26Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.942 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_70/CO[3]
+                         net (fo=1, routed)           0.749     5.690    g_kanfu.kanfu_i/fu_i/tvalid12_in
+    SLICE_X27Y3          LUT6 (Prop_lut6_I4_O)        0.124     5.814 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_35/O
+                         net (fo=43, routed)          0.536     6.350    g_kanfu.kanfu_i/fu_i/tvalid
+    SLICE_X31Y3          LUT6 (Prop_lut6_I0_O)        0.124     6.474 r  g_kanfu.kanfu_i/fu_i/mul_p_i_275/O
+                         net (fo=96, routed)          0.899     7.373    g_kanfu.kanfu_i/fu_i/sel0[0]
+    SLICE_X24Y5          LUT6 (Prop_lut6_I2_O)        0.124     7.497 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_165/O
+                         net (fo=1, routed)           0.807     8.305    g_kanfu.kanfu_i/fu_i/mul_p__1_i_165_n_0
+    SLICE_X25Y5          LUT6 (Prop_lut6_I1_O)        0.124     8.429 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_133/O
+                         net (fo=2, routed)           0.714     9.142    g_kanfu.kanfu_i/fu_i/kreg[7]
+    SLICE_X20Y6          LUT2 (Prop_lut2_I1_O)        0.124     9.266 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_109/O
+                         net (fo=1, routed)           0.000     9.266    g_kanfu.kanfu_i/fu_i/mul_p__1_i_109_n_0
+    SLICE_X20Y6          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     9.667 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_74/CO[3]
+                         net (fo=1, routed)           0.000     9.667    g_kanfu.kanfu_i/fu_i/mul_p__1_i_74_n_0
+    SLICE_X20Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.781 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_72/CO[3]
+                         net (fo=1, routed)           0.000     9.781    g_kanfu.kanfu_i/fu_i/mul_p__1_i_72_n_0
+    SLICE_X20Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.895 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_70/CO[3]
+                         net (fo=1, routed)           0.000     9.895    g_kanfu.kanfu_i/fu_i/mul_p__1_i_70_n_0
+    SLICE_X20Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.009 r  g_kanfu.kanfu_i/fu_i/mul_p_i_144/CO[3]
+                         net (fo=1, routed)           0.000    10.009    g_kanfu.kanfu_i/fu_i/mul_p_i_144_n_0
+    SLICE_X20Y10         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    10.231 r  g_kanfu.kanfu_i/fu_i/mul_p_i_142/O[0]
+                         net (fo=1, routed)           0.455    10.686    g_kanfu.kanfu_i/fu_i/mul_p_i_142_n_7
+    SLICE_X18Y8          LUT6 (Prop_lut6_I4_O)        0.299    10.985 r  g_kanfu.kanfu_i/fu_i/mul_p_i_77/O
+                         net (fo=1, routed)           0.414    11.399    g_kanfu.kanfu_i/fu_i/mul_p_i_77_n_0
+    SLICE_X16Y9          LUT6 (Prop_lut6_I2_O)        0.124    11.523 r  g_kanfu.kanfu_i/fu_i/mul_p_i_14/O
+                         net (fo=2, routed)           0.777    12.299    g_kanfu.kanfu_i/fu_i/A[3]
+    DSP48_X0Y4           DSP48E1 (Prop_dsp48e1_B[3]_PCOUT[47])
+                                                      3.851    16.150 r  g_kanfu.kanfu_i/fu_i/mul_p/PCOUT[47]
+                         net (fo=1, routed)           0.002    16.152    g_kanfu.kanfu_i/fu_i/mul_p_n_106
+    DSP48_X0Y5           DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    17.670 r  g_kanfu.kanfu_i/fu_i/mul_p__0/P[0]
+                         net (fo=1, routed)           0.800    18.470    g_kanfu.kanfu_i/fu_i/mul_p__0_n_105
+    SLICE_X12Y8          LUT2 (Prop_lut2_I1_O)        0.124    18.594 r  g_kanfu.kanfu_i/fu_i/u_q[21]_i_4/O
+                         net (fo=1, routed)           0.000    18.594    g_kanfu.kanfu_i/fu_i/u_q[21]_i_4_n_0
+    SLICE_X12Y8          CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    18.974 r  g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    18.974    g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2_n_0
+    SLICE_X12Y9          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315    19.289 r  g_kanfu.kanfu_i/fu_i/u_q_reg[25]_i_2/O[3]
+                         net (fo=4, routed)           0.529    19.818    g_kanfu.kanfu_i/fu_i/mul_p__3[39]
+    SLICE_X13Y10         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.857    20.675 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.675    g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2_n_0
+    SLICE_X13Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.789 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.789    g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2_n_0
+    SLICE_X13Y12         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.903 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    20.903    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5_n_0
+    SLICE_X13Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.017 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54/CO[3]
+                         net (fo=1, routed)           0.000    21.017    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54_n_0
+    SLICE_X13Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.131 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37/CO[3]
+                         net (fo=1, routed)           0.000    21.131    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37_n_0
+    SLICE_X13Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.245 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20/CO[3]
+                         net (fo=1, routed)           0.000    21.245    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20_n_0
+    SLICE_X13Y16         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    21.558 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_9/O[3]
+                         net (fo=40, routed)          1.089    22.646    g_kanfu.kanfu_i/fu_i/rnd0_return0[65]
+    SLICE_X14Y7          LUT2 (Prop_lut2_I1_O)        0.306    22.952 r  g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35/O
+                         net (fo=1, routed)           0.000    22.952    g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35_n_0
+    SLICE_X14Y7          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.485 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    23.485    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15_n_0
+    SLICE_X14Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    23.602 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    23.602    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6_n_0
+    SLICE_X14Y9          CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229    23.831 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_3/CO[2]
+                         net (fo=64, routed)          0.760    24.592    g_kanfu.kanfu_i/fu_i/sat3201
+    SLICE_X15Y5          LUT4 (Prop_lut4_I3_O)        0.310    24.902 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42/O
+                         net (fo=1, routed)           0.000    24.902    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42_n_0
+    SLICE_X15Y5          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    25.452 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27/CO[3]
+                         net (fo=1, routed)           0.000    25.452    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27_n_0
+    SLICE_X15Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.566 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.566    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13_n_0
+    SLICE_X15Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.680 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.680    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13_n_0
+    SLICE_X15Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.794 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.794    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13_n_0
+    SLICE_X15Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.908 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.908    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13_n_0
+    SLICE_X15Y10         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.022 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.022    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13_n_0
+    SLICE_X15Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.136 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.136    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13_n_0
+    SLICE_X15Y12         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    26.449 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30/O[3]
+                         net (fo=5, routed)           0.817    27.266    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30_n_4
+    SLICE_X14Y17         LUT2 (Prop_lut2_I0_O)        0.306    27.572 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42/O
+                         net (fo=1, routed)           0.000    27.572    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.458    28.030 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29/CO[1]
+                         net (fo=32, routed)          0.795    28.825    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29_n_2
+    SLICE_X15Y14         LUT4 (Prop_lut4_I3_O)        0.332    29.157 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17/O
+                         net (fo=1, routed)           0.000    29.157    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17_n_0
+    SLICE_X15Y14         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    29.707 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    29.707    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.821 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.821    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4_n_0
+    SLICE_X15Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.935 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.935    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4_n_0
+    SLICE_X15Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.049 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.049    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4_n_0
+    SLICE_X15Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.163 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.163    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4_n_0
+    SLICE_X15Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.277 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.277    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4_n_0
+    SLICE_X15Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.391 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.391    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4_n_0
+    SLICE_X15Y21         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    30.704 f  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8/O[3]
+                         net (fo=5, routed)           0.752    31.456    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8_n_4
+    SLICE_X15Y24         LUT2 (Prop_lut2_I1_O)        0.306    31.762 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14/O
+                         net (fo=1, routed)           0.000    31.762    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14_n_0
+    SLICE_X15Y24         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.457    32.219 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7/CO[1]
+                         net (fo=32, routed)          0.910    33.129    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7_n_2
+    SLICE_X17Y19         LUT6 (Prop_lut6_I4_O)        0.329    33.458 r  g_kanfu.kanfu_i/fu_i/rsp_q[28]_i_2/O
+                         net (fo=1, routed)           0.154    33.612    g_kanfu.kanfu_i/fu_i/rsp_q[28]_i_2_n_0
+    SLICE_X17Y19         LUT6 (Prop_lut6_I3_O)        0.124    33.736 r  g_kanfu.kanfu_i/fu_i/rsp_q[28]_i_1/O
+                         net (fo=1, routed)           0.000    33.736    g_kanfu.kanfu_i/fu_i/rsp_q[28]
+    SLICE_X17Y19         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.924    20.924    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X17Y19         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[28]/C
+                         clock pessimism              0.000    20.924    
+                         clock uncertainty           -0.035    20.889    
+    SLICE_X17Y19         FDCE (Setup_fdce_C_D)        0.029    20.918    g_kanfu.kanfu_i/fu_i/rsp_q_reg[28]
+  -------------------------------------------------------------------
+                         required time                         20.918    
+                         arrival time                         -33.736    
+  -------------------------------------------------------------------
+                         slack                                -12.818    
+
+Slack (VIOLATED) :        -12.814ns  (required time - arrival time)
+  Source:                 g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+                            (rising edge-triggered cell FDPE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        32.759ns  (logic 18.390ns (56.137%)  route 14.369ns (43.864%))
+  Logic Levels:           58  (CARRY4=39 DSP48E1=2 LUT2=5 LUT4=2 LUT5=1 LUT6=9)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.973     0.973    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X29Y5          FDPE                                         r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y5          FDPE (Prop_fdpe_C_Q)         0.456     1.429 r  g_kanfu.kanfu_i/fu_i/m_q_reg[0]/Q
+                         net (fo=28, routed)          1.185     2.614    g_kanfu.kanfu_i/fu_i/m_q_reg_n_0_[0]
+    SLICE_X29Y5          LUT6 (Prop_lut6_I0_O)        0.124     2.738 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115/O
+                         net (fo=3, routed)           0.733     3.472    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_115_n_0
+    SLICE_X27Y3          LUT6 (Prop_lut6_I5_O)        0.124     3.596 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121/O
+                         net (fo=1, routed)           0.497     4.093    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_121_n_0
+    SLICE_X26Y4          CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     4.600 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110/CO[3]
+                         net (fo=1, routed)           0.000     4.600    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_110_n_0
+    SLICE_X26Y5          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.714 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97/CO[3]
+                         net (fo=1, routed)           0.000     4.714    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_97_n_0
+    SLICE_X26Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.828 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84/CO[3]
+                         net (fo=1, routed)           0.000     4.828    g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_84_n_0
+    SLICE_X26Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.942 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_70/CO[3]
+                         net (fo=1, routed)           0.749     5.690    g_kanfu.kanfu_i/fu_i/tvalid12_in
+    SLICE_X27Y3          LUT6 (Prop_lut6_I4_O)        0.124     5.814 r  g_kanfu.kanfu_i/fu_i/recip_mem_reg_0_i_35/O
+                         net (fo=43, routed)          0.536     6.350    g_kanfu.kanfu_i/fu_i/tvalid
+    SLICE_X31Y3          LUT6 (Prop_lut6_I0_O)        0.124     6.474 r  g_kanfu.kanfu_i/fu_i/mul_p_i_275/O
+                         net (fo=96, routed)          0.899     7.373    g_kanfu.kanfu_i/fu_i/sel0[0]
+    SLICE_X24Y5          LUT6 (Prop_lut6_I2_O)        0.124     7.497 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_165/O
+                         net (fo=1, routed)           0.807     8.305    g_kanfu.kanfu_i/fu_i/mul_p__1_i_165_n_0
+    SLICE_X25Y5          LUT6 (Prop_lut6_I1_O)        0.124     8.429 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_133/O
+                         net (fo=2, routed)           0.714     9.142    g_kanfu.kanfu_i/fu_i/kreg[7]
+    SLICE_X20Y6          LUT2 (Prop_lut2_I1_O)        0.124     9.266 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_109/O
+                         net (fo=1, routed)           0.000     9.266    g_kanfu.kanfu_i/fu_i/mul_p__1_i_109_n_0
+    SLICE_X20Y6          CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     9.667 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_74/CO[3]
+                         net (fo=1, routed)           0.000     9.667    g_kanfu.kanfu_i/fu_i/mul_p__1_i_74_n_0
+    SLICE_X20Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.781 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_72/CO[3]
+                         net (fo=1, routed)           0.000     9.781    g_kanfu.kanfu_i/fu_i/mul_p__1_i_72_n_0
+    SLICE_X20Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.895 r  g_kanfu.kanfu_i/fu_i/mul_p__1_i_70/CO[3]
+                         net (fo=1, routed)           0.000     9.895    g_kanfu.kanfu_i/fu_i/mul_p__1_i_70_n_0
+    SLICE_X20Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.009 r  g_kanfu.kanfu_i/fu_i/mul_p_i_144/CO[3]
+                         net (fo=1, routed)           0.000    10.009    g_kanfu.kanfu_i/fu_i/mul_p_i_144_n_0
+    SLICE_X20Y10         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    10.231 r  g_kanfu.kanfu_i/fu_i/mul_p_i_142/O[0]
+                         net (fo=1, routed)           0.455    10.686    g_kanfu.kanfu_i/fu_i/mul_p_i_142_n_7
+    SLICE_X18Y8          LUT6 (Prop_lut6_I4_O)        0.299    10.985 r  g_kanfu.kanfu_i/fu_i/mul_p_i_77/O
+                         net (fo=1, routed)           0.414    11.399    g_kanfu.kanfu_i/fu_i/mul_p_i_77_n_0
+    SLICE_X16Y9          LUT6 (Prop_lut6_I2_O)        0.124    11.523 r  g_kanfu.kanfu_i/fu_i/mul_p_i_14/O
+                         net (fo=2, routed)           0.777    12.299    g_kanfu.kanfu_i/fu_i/A[3]
+    DSP48_X0Y4           DSP48E1 (Prop_dsp48e1_B[3]_PCOUT[47])
+                                                      3.851    16.150 r  g_kanfu.kanfu_i/fu_i/mul_p/PCOUT[47]
+                         net (fo=1, routed)           0.002    16.152    g_kanfu.kanfu_i/fu_i/mul_p_n_106
+    DSP48_X0Y5           DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    17.670 r  g_kanfu.kanfu_i/fu_i/mul_p__0/P[0]
+                         net (fo=1, routed)           0.800    18.470    g_kanfu.kanfu_i/fu_i/mul_p__0_n_105
+    SLICE_X12Y8          LUT2 (Prop_lut2_I1_O)        0.124    18.594 r  g_kanfu.kanfu_i/fu_i/u_q[21]_i_4/O
+                         net (fo=1, routed)           0.000    18.594    g_kanfu.kanfu_i/fu_i/u_q[21]_i_4_n_0
+    SLICE_X12Y8          CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380    18.974 r  g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    18.974    g_kanfu.kanfu_i/fu_i/u_q_reg[21]_i_2_n_0
+    SLICE_X12Y9          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315    19.289 r  g_kanfu.kanfu_i/fu_i/u_q_reg[25]_i_2/O[3]
+                         net (fo=4, routed)           0.529    19.818    g_kanfu.kanfu_i/fu_i/mul_p__3[39]
+    SLICE_X13Y10         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.857    20.675 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.675    g_kanfu.kanfu_i/fu_i/a1_q_reg[25]_i_2_n_0
+    SLICE_X13Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.789 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    20.789    g_kanfu.kanfu_i/fu_i/a1_q_reg[29]_i_2_n_0
+    SLICE_X13Y12         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    20.903 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    20.903    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_5_n_0
+    SLICE_X13Y13         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.017 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54/CO[3]
+                         net (fo=1, routed)           0.000    21.017    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_54_n_0
+    SLICE_X13Y14         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.131 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37/CO[3]
+                         net (fo=1, routed)           0.000    21.131    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_37_n_0
+    SLICE_X13Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    21.245 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20/CO[3]
+                         net (fo=1, routed)           0.000    21.245    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_20_n_0
+    SLICE_X13Y16         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    21.558 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_9/O[3]
+                         net (fo=40, routed)          1.089    22.646    g_kanfu.kanfu_i/fu_i/rnd0_return0[65]
+    SLICE_X14Y7          LUT2 (Prop_lut2_I1_O)        0.306    22.952 r  g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35/O
+                         net (fo=1, routed)           0.000    22.952    g_kanfu.kanfu_i/fu_i/a1_q[31]_i_35_n_0
+    SLICE_X14Y7          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.485 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15/CO[3]
+                         net (fo=1, routed)           0.000    23.485    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_15_n_0
+    SLICE_X14Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    23.602 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6/CO[3]
+                         net (fo=1, routed)           0.000    23.602    g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_6_n_0
+    SLICE_X14Y9          CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229    23.831 r  g_kanfu.kanfu_i/fu_i/a1_q_reg[31]_i_3/CO[2]
+                         net (fo=64, routed)          0.760    24.592    g_kanfu.kanfu_i/fu_i/sat3201
+    SLICE_X15Y5          LUT4 (Prop_lut4_I3_O)        0.310    24.902 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42/O
+                         net (fo=1, routed)           0.000    24.902    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_42_n_0
+    SLICE_X15Y5          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    25.452 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27/CO[3]
+                         net (fo=1, routed)           0.000    25.452    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_27_n_0
+    SLICE_X15Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.566 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.566    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_13_n_0
+    SLICE_X15Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.680 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.680    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_13_n_0
+    SLICE_X15Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.794 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.794    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_13_n_0
+    SLICE_X15Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    25.908 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    25.908    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_13_n_0
+    SLICE_X15Y10         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.022 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.022    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_13_n_0
+    SLICE_X15Y11         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    26.136 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    26.136    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_13_n_0
+    SLICE_X15Y12         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    26.449 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30/O[3]
+                         net (fo=5, routed)           0.817    27.266    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_30_n_4
+    SLICE_X14Y17         LUT2 (Prop_lut2_I0_O)        0.306    27.572 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42/O
+                         net (fo=1, routed)           0.000    27.572    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_42_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.458    28.030 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29/CO[1]
+                         net (fo=32, routed)          0.795    28.825    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_29_n_2
+    SLICE_X15Y14         LUT4 (Prop_lut4_I3_O)        0.332    29.157 r  g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17/O
+                         net (fo=1, routed)           0.000    29.157    g_kanfu.kanfu_i/fu_i/rsp_q[3]_i_17_n_0
+    SLICE_X15Y14         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    29.707 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5/CO[3]
+                         net (fo=1, routed)           0.000    29.707    g_kanfu.kanfu_i/fu_i/rsp_q_reg[3]_i_5_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.821 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.821    g_kanfu.kanfu_i/fu_i/rsp_q_reg[7]_i_4_n_0
+    SLICE_X15Y16         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    29.935 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    29.935    g_kanfu.kanfu_i/fu_i/rsp_q_reg[11]_i_4_n_0
+    SLICE_X15Y17         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.049 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.049    g_kanfu.kanfu_i/fu_i/rsp_q_reg[15]_i_4_n_0
+    SLICE_X15Y18         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.163 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.163    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]_i_4_n_0
+    SLICE_X15Y19         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.277 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.277    g_kanfu.kanfu_i/fu_i/rsp_q_reg[23]_i_4_n_0
+    SLICE_X15Y20         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    30.391 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4/CO[3]
+                         net (fo=1, routed)           0.000    30.391    g_kanfu.kanfu_i/fu_i/rsp_q_reg[27]_i_4_n_0
+    SLICE_X15Y21         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    30.704 f  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8/O[3]
+                         net (fo=5, routed)           0.752    31.456    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_8_n_4
+    SLICE_X15Y24         LUT2 (Prop_lut2_I1_O)        0.306    31.762 r  g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14/O
+                         net (fo=1, routed)           0.000    31.762    g_kanfu.kanfu_i/fu_i/rsp_q[31]_i_14_n_0
+    SLICE_X15Y24         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.457    32.219 r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7/CO[1]
+                         net (fo=32, routed)          0.652    32.870    g_kanfu.kanfu_i/fu_i/rsp_q_reg[31]_i_7_n_2
+    SLICE_X14Y26         LUT5 (Prop_lut5_I4_O)        0.329    33.199 r  g_kanfu.kanfu_i/fu_i/rsp_q[19]_i_2_comp/O
+                         net (fo=1, routed)           0.409    33.608    g_kanfu.kanfu_i/fu_i/rsp_q[19]_i_2_n_0
+    SLICE_X17Y26         LUT6 (Prop_lut6_I3_O)        0.124    33.732 r  g_kanfu.kanfu_i/fu_i/rsp_q[19]_i_1_comp/O
+                         net (fo=1, routed)           0.000    33.732    g_kanfu.kanfu_i/fu_i/rsp_q[19]
+    SLICE_X17Y26         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=1478, unset)         0.924    20.924    g_kanfu.kanfu_i/fu_i/clk_i
+    SLICE_X17Y26         FDCE                                         r  g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]/C
+                         clock pessimism              0.000    20.924    
+                         clock uncertainty           -0.035    20.889    
+    SLICE_X17Y26         FDCE (Setup_fdce_C_D)        0.029    20.918    g_kanfu.kanfu_i/fu_i/rsp_q_reg[19]
+  -------------------------------------------------------------------
+                         required time                         20.918    
+                         arrival time                         -33.732    
+  -------------------------------------------------------------------
+                         slack                                -12.814    
+
+
+
+

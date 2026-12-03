@@ -1,0 +1,23 @@
+start-utc: 2026-12-03T19:06:02Z
+airfoil: 301 samples, 22645 instructions, 0 program/golden mismatches -> /home/dhanishta/build/kanrv/traces/airfoil.trace
+RESULT mode=trace file=/home/dhanishta/build/kanrv/traces/airfoil.trace wtab=1575 bas=3913 edge=14448 node=2709 mismatches=0 sim_cycles=401555
+LATENCY op=kan.wtab n=1575 min=1 mean=1.000 max=1
+LATENCY op=kan.bas n=3913 min=50 mean=50.000 max=50
+LATENCY op=kan.edge n=14448 min=10 mean=11.825 max=12
+LATENCY op=kan.node n=2709 min=4 mean=4.000 max=4
+exit=0 wall_s=.089759064
+wine: 320 samples, 23403 instructions, 0 program/golden mismatches -> /home/dhanishta/build/kanrv/traces/wine.trace
+RESULT mode=trace file=/home/dhanishta/build/kanrv/traces/wine.trace wtab=1643 bas=4800 edge=15360 node=1600 mismatches=0 sim_cycles=455487
+LATENCY op=kan.wtab n=1643 min=1 mean=1.000 max=1
+LATENCY op=kan.bas n=4800 min=50 mean=50.000 max=50
+LATENCY op=kan.edge n=15360 min=10 mean=11.982 max=12
+LATENCY op=kan.node n=1600 min=4 mean=4.000 max=4
+exit=0 wall_s=.091373487
+toyfn: 600 samples, 17781 instructions, 0 program/golden mismatches -> /home/dhanishta/build/kanrv/traces/toyfn.trace
+RESULT mode=trace file=/home/dhanishta/build/kanrv/traces/toyfn.trace wtab=981 bas=4200 edge=9000 node=3600 mismatches=0 sim_cycles=351153
+LATENCY op=kan.wtab n=981 min=1 mean=1.000 max=1
+LATENCY op=kan.bas n=4200 min=50 mean=50.000 max=50
+LATENCY op=kan.edge n=9000 min=10 mean=11.998 max=12
+LATENCY op=kan.node n=3600 min=4 mean=4.000 max=4
+exit=0 wall_s=.093695031
+end-utc: 2026-12-03T19:06:07Z

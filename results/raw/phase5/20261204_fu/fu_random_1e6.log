@@ -1,0 +1,6 @@
+RESULT mode=random seed=20261204 n_per_insn=1000000 wtab=1280500 bas=1000000 edge=1000000 node=1000000 mismatches=0 sim_cycles=60730437
+LATENCY op=kan.wtab n=1280500 min=1 mean=1.000 max=1
+LATENCY op=kan.bas n=1000000 min=14 mean=42.531 max=50
+LATENCY op=kan.edge n=1000000 min=4 mean=8.638 max=12
+LATENCY op=kan.node n=1000000 min=4 mean=4.000 max=4
+exit=0 wall_s=10.735599463

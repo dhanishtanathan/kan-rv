@@ -1,0 +1,487 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Fri Dec  4 00:40:59 2026
+| Host         : DESKTOP-1QF36OC running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 5 -file {C:\Users\Lenovo\RISC-V KAN\results\raw\phase5\20261204_vivado/core/timing_paths.rpt}
+| Design       : fpga_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.300ns  (required time - arrival time)
+  Source:                 core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core_i/id_stage_i/id_ex_pipe_o_reg[muldiv_operand_b][30]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        19.566ns  (logic 9.696ns (49.555%)  route 9.870ns (50.445%))
+  Logic Levels:           18  (CARRY4=5 DSP48E1=2 LUT2=1 LUT3=2 LUT4=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.523ns = ( 22.523 - 20.000 ) 
+    Source Clock Delay      (SCD):    2.706ns
+    Clock Pessimism Removal (CPR):    0.133ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.973     0.973    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.096     1.069 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.637     2.706    core_i/ex_stage_i/clk_gated_o
+    SLICE_X34Y61         FDCE                                         r  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y61         FDCE (Prop_fdce_C_Q)         0.518     3.224 f  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/Q
+                         net (fo=28, routed)          1.071     4.296    core_i/ex_stage_i/ex_wb_pipe[sys_en]
+    SLICE_X34Y62         LUT3 (Prop_lut3_I1_O)        0.150     4.446 f  core_i/ex_stage_i/debug_cause_q[0]_i_3/O
+                         net (fo=3, routed)           0.662     5.108    core_i/controller_i/controller_fsm_i/p_124_in
+    SLICE_X37Y62         LUT6 (Prop_lut6_I0_O)        0.328     5.436 f  core_i/controller_i/controller_fsm_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_9/O
+                         net (fo=1, routed)           0.821     6.257    core_i/ex_stage_i/gen_mhpmevent[3].gen_implemented_mhpmevent.mhpmevent_q_reg[3][15]
+    SLICE_X38Y63         LUT6 (Prop_lut6_I1_O)        0.124     6.381 r  core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7/O
+                         net (fo=10, routed)          0.742     7.123    core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7_n_0
+    SLICE_X39Y65         LUT3 (Prop_lut3_I1_O)        0.124     7.247 r  core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0/O
+                         net (fo=5, routed)           0.483     7.729    core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0_n_0
+    SLICE_X32Y65         LUT5 (Prop_lut5_I3_O)        0.124     7.853 r  core_i/ex_stage_i/divisor_q[31]_i_6/O
+                         net (fo=2, routed)           0.733     8.587    core_i/id_stage_i/ex_wb_pipe_o_reg[rf_we]
+    SLICE_X30Y64         LUT6 (Prop_lut6_I2_O)        0.124     8.711 r  core_i/id_stage_i/divisor_q[31]_i_3/O
+                         net (fo=8, routed)           0.603     9.314    core_i/id_stage_i/ctrl_fsm[halt_ex]
+    SLICE_X15Y65         LUT4 (Prop_lut4_I0_O)        0.124     9.438 r  core_i/id_stage_i/int_result_i_33/O
+                         net (fo=65, routed)          0.590    10.028    core_i/id_stage_i/int_result_i_33_n_0
+    SLICE_X14Y68         LUT5 (Prop_lut5_I0_O)        0.124    10.152 r  core_i/id_stage_i/int_result__0_i_5/O
+                         net (fo=1, routed)           0.601    10.753    core_i/ex_stage_i/mul.mult_i/op_a[12]
+    DSP48_X0Y26          DSP48E1 (Prop_dsp48e1_A[12]_PCOUT[47])
+                                                      4.036    14.789 r  core_i/ex_stage_i/mul.mult_i/int_result__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    14.791    core_i/ex_stage_i/mul.mult_i/int_result__0_n_106
+    DSP48_X0Y27          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    16.309 r  core_i/ex_stage_i/mul.mult_i/int_result__1/P[0]
+                         net (fo=2, routed)           1.044    17.352    core_i/ex_stage_i/mul.mult_i/int_result__1_n_105
+    SLICE_X11Y70         LUT2 (Prop_lut2_I0_O)        0.124    17.476 r  core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3/O
+                         net (fo=1, routed)           0.000    17.476    core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3_n_0
+    SLICE_X11Y70         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    18.026 r  core_i/ex_stage_i/mul.mult_i/int_result_carry/CO[3]
+                         net (fo=1, routed)           0.000    18.026    core_i/ex_stage_i/mul.mult_i/int_result_carry_n_0
+    SLICE_X11Y71         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    18.248 r  core_i/ex_stage_i/mul.mult_i/int_result_carry__0/O[0]
+                         net (fo=2, routed)           0.657    18.905    core_i/ex_stage_i/mul.mult_i/int_result__3__0[20]
+    SLICE_X10Y71         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.725    19.630 r  core_i/ex_stage_i/mul.mult_i/result_carry__4/CO[3]
+                         net (fo=1, routed)           0.000    19.630    core_i/ex_stage_i/mul.mult_i/result_carry__4_n_0
+    SLICE_X10Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    19.747 r  core_i/ex_stage_i/mul.mult_i/result_carry__5/CO[3]
+                         net (fo=1, routed)           0.000    19.747    core_i/ex_stage_i/mul.mult_i/result_carry__5_n_0
+    SLICE_X10Y73         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    19.986 r  core_i/ex_stage_i/mul.mult_i/result_carry__6/O[2]
+                         net (fo=4, routed)           0.678    20.664    core_i/id_stage_i/mul_result[30]
+    SLICE_X12Y75         LUT6 (Prop_lut6_I5_O)        0.301    20.965 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][30]_i_4/O
+                         net (fo=2, routed)           0.466    21.431    core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][30]_i_4_n_0
+    SLICE_X12Y75         LUT6 (Prop_lut6_I3_O)        0.124    21.555 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_b][30]_i_1/O
+                         net (fo=3, routed)           0.718    22.273    core_i/id_stage_i/D[26]
+    SLICE_X13Y74         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[muldiv_operand_b][30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.924    20.924    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.091    21.015 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.507    22.523    core_i/id_stage_i/clk_gated_o
+    SLICE_X13Y74         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[muldiv_operand_b][30]/C
+                         clock pessimism              0.133    22.655    
+                         clock uncertainty           -0.035    22.620    
+    SLICE_X13Y74         FDCE (Setup_fdce_C_D)       -0.047    22.573    core_i/id_stage_i/id_ex_pipe_o_reg[muldiv_operand_b][30]
+  -------------------------------------------------------------------
+                         required time                         22.573    
+                         arrival time                         -22.273    
+  -------------------------------------------------------------------
+                         slack                                  0.300    
+
+Slack (MET) :             0.386ns  (required time - arrival time)
+  Source:                 core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core_i/id_stage_i/id_ex_pipe_o_reg[muldiv_operand_a][29]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        19.450ns  (logic 9.785ns (50.308%)  route 9.665ns (49.692%))
+  Logic Levels:           18  (CARRY4=5 DSP48E1=2 LUT2=1 LUT3=2 LUT4=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.048ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.526ns = ( 22.526 - 20.000 ) 
+    Source Clock Delay      (SCD):    2.706ns
+    Clock Pessimism Removal (CPR):    0.133ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.973     0.973    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.096     1.069 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.637     2.706    core_i/ex_stage_i/clk_gated_o
+    SLICE_X34Y61         FDCE                                         r  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y61         FDCE (Prop_fdce_C_Q)         0.518     3.224 f  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/Q
+                         net (fo=28, routed)          1.071     4.296    core_i/ex_stage_i/ex_wb_pipe[sys_en]
+    SLICE_X34Y62         LUT3 (Prop_lut3_I1_O)        0.150     4.446 f  core_i/ex_stage_i/debug_cause_q[0]_i_3/O
+                         net (fo=3, routed)           0.662     5.108    core_i/controller_i/controller_fsm_i/p_124_in
+    SLICE_X37Y62         LUT6 (Prop_lut6_I0_O)        0.328     5.436 f  core_i/controller_i/controller_fsm_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_9/O
+                         net (fo=1, routed)           0.821     6.257    core_i/ex_stage_i/gen_mhpmevent[3].gen_implemented_mhpmevent.mhpmevent_q_reg[3][15]
+    SLICE_X38Y63         LUT6 (Prop_lut6_I1_O)        0.124     6.381 r  core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7/O
+                         net (fo=10, routed)          0.742     7.123    core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7_n_0
+    SLICE_X39Y65         LUT3 (Prop_lut3_I1_O)        0.124     7.247 r  core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0/O
+                         net (fo=5, routed)           0.483     7.729    core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0_n_0
+    SLICE_X32Y65         LUT5 (Prop_lut5_I3_O)        0.124     7.853 r  core_i/ex_stage_i/divisor_q[31]_i_6/O
+                         net (fo=2, routed)           0.733     8.587    core_i/id_stage_i/ex_wb_pipe_o_reg[rf_we]
+    SLICE_X30Y64         LUT6 (Prop_lut6_I2_O)        0.124     8.711 r  core_i/id_stage_i/divisor_q[31]_i_3/O
+                         net (fo=8, routed)           0.603     9.314    core_i/id_stage_i/ctrl_fsm[halt_ex]
+    SLICE_X15Y65         LUT4 (Prop_lut4_I0_O)        0.124     9.438 r  core_i/id_stage_i/int_result_i_33/O
+                         net (fo=65, routed)          0.590    10.028    core_i/id_stage_i/int_result_i_33_n_0
+    SLICE_X14Y68         LUT5 (Prop_lut5_I0_O)        0.124    10.152 r  core_i/id_stage_i/int_result__0_i_5/O
+                         net (fo=1, routed)           0.601    10.753    core_i/ex_stage_i/mul.mult_i/op_a[12]
+    DSP48_X0Y26          DSP48E1 (Prop_dsp48e1_A[12]_PCOUT[47])
+                                                      4.036    14.789 r  core_i/ex_stage_i/mul.mult_i/int_result__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    14.791    core_i/ex_stage_i/mul.mult_i/int_result__0_n_106
+    DSP48_X0Y27          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    16.309 r  core_i/ex_stage_i/mul.mult_i/int_result__1/P[0]
+                         net (fo=2, routed)           1.044    17.352    core_i/ex_stage_i/mul.mult_i/int_result__1_n_105
+    SLICE_X11Y70         LUT2 (Prop_lut2_I0_O)        0.124    17.476 r  core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3/O
+                         net (fo=1, routed)           0.000    17.476    core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3_n_0
+    SLICE_X11Y70         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    18.026 r  core_i/ex_stage_i/mul.mult_i/int_result_carry/CO[3]
+                         net (fo=1, routed)           0.000    18.026    core_i/ex_stage_i/mul.mult_i/int_result_carry_n_0
+    SLICE_X11Y71         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    18.248 r  core_i/ex_stage_i/mul.mult_i/int_result_carry__0/O[0]
+                         net (fo=2, routed)           0.657    18.905    core_i/ex_stage_i/mul.mult_i/int_result__3__0[20]
+    SLICE_X10Y71         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.725    19.630 r  core_i/ex_stage_i/mul.mult_i/result_carry__4/CO[3]
+                         net (fo=1, routed)           0.000    19.630    core_i/ex_stage_i/mul.mult_i/result_carry__4_n_0
+    SLICE_X10Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    19.747 r  core_i/ex_stage_i/mul.mult_i/result_carry__5/CO[3]
+                         net (fo=1, routed)           0.000    19.747    core_i/ex_stage_i/mul.mult_i/result_carry__5_n_0
+    SLICE_X10Y73         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323    20.070 r  core_i/ex_stage_i/mul.mult_i/result_carry__6/O[1]
+                         net (fo=4, routed)           0.521    20.590    core_i/id_stage_i/mul_result[29]
+    SLICE_X11Y75         LUT6 (Prop_lut6_I5_O)        0.306    20.896 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][29]_i_4/O
+                         net (fo=2, routed)           0.465    21.362    core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][29]_i_4_n_0
+    SLICE_X13Y76         LUT6 (Prop_lut6_I2_O)        0.124    21.486 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][29]_i_1/O
+                         net (fo=2, routed)           0.671    22.156    core_i/id_stage_i/lsu_size_q_reg[1][25]
+    SLICE_X13Y77         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[muldiv_operand_a][29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.924    20.924    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.091    21.015 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.510    22.526    core_i/id_stage_i/clk_gated_o
+    SLICE_X13Y77         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[muldiv_operand_a][29]/C
+                         clock pessimism              0.133    22.658    
+                         clock uncertainty           -0.035    22.623    
+    SLICE_X13Y77         FDCE (Setup_fdce_C_D)       -0.081    22.542    core_i/id_stage_i/id_ex_pipe_o_reg[muldiv_operand_a][29]
+  -------------------------------------------------------------------
+                         required time                         22.542    
+                         arrival time                         -22.156    
+  -------------------------------------------------------------------
+                         slack                                  0.386    
+
+Slack (MET) :             0.457ns  (required time - arrival time)
+  Source:                 core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core_i/id_stage_i/id_ex_pipe_o_reg[alu_operand_a][26]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        19.490ns  (logic 9.703ns (49.785%)  route 9.787ns (50.215%))
+  Logic Levels:           18  (CARRY4=4 DSP48E1=2 LUT2=1 LUT3=2 LUT4=2 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.525ns = ( 22.525 - 20.000 ) 
+    Source Clock Delay      (SCD):    2.706ns
+    Clock Pessimism Removal (CPR):    0.133ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.973     0.973    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.096     1.069 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.637     2.706    core_i/ex_stage_i/clk_gated_o
+    SLICE_X34Y61         FDCE                                         r  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y61         FDCE (Prop_fdce_C_Q)         0.518     3.224 f  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/Q
+                         net (fo=28, routed)          1.071     4.296    core_i/ex_stage_i/ex_wb_pipe[sys_en]
+    SLICE_X34Y62         LUT3 (Prop_lut3_I1_O)        0.150     4.446 f  core_i/ex_stage_i/debug_cause_q[0]_i_3/O
+                         net (fo=3, routed)           0.662     5.108    core_i/controller_i/controller_fsm_i/p_124_in
+    SLICE_X37Y62         LUT6 (Prop_lut6_I0_O)        0.328     5.436 f  core_i/controller_i/controller_fsm_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_9/O
+                         net (fo=1, routed)           0.821     6.257    core_i/ex_stage_i/gen_mhpmevent[3].gen_implemented_mhpmevent.mhpmevent_q_reg[3][15]
+    SLICE_X38Y63         LUT6 (Prop_lut6_I1_O)        0.124     6.381 r  core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7/O
+                         net (fo=10, routed)          0.742     7.123    core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7_n_0
+    SLICE_X39Y65         LUT3 (Prop_lut3_I1_O)        0.124     7.247 r  core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0/O
+                         net (fo=5, routed)           0.483     7.729    core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0_n_0
+    SLICE_X32Y65         LUT5 (Prop_lut5_I3_O)        0.124     7.853 r  core_i/ex_stage_i/divisor_q[31]_i_6/O
+                         net (fo=2, routed)           0.733     8.587    core_i/id_stage_i/ex_wb_pipe_o_reg[rf_we]
+    SLICE_X30Y64         LUT6 (Prop_lut6_I2_O)        0.124     8.711 r  core_i/id_stage_i/divisor_q[31]_i_3/O
+                         net (fo=8, routed)           0.603     9.314    core_i/id_stage_i/ctrl_fsm[halt_ex]
+    SLICE_X15Y65         LUT4 (Prop_lut4_I0_O)        0.124     9.438 r  core_i/id_stage_i/int_result_i_33/O
+                         net (fo=65, routed)          0.590    10.028    core_i/id_stage_i/int_result_i_33_n_0
+    SLICE_X14Y68         LUT5 (Prop_lut5_I0_O)        0.124    10.152 r  core_i/id_stage_i/int_result__0_i_5/O
+                         net (fo=1, routed)           0.601    10.753    core_i/ex_stage_i/mul.mult_i/op_a[12]
+    DSP48_X0Y26          DSP48E1 (Prop_dsp48e1_A[12]_PCOUT[47])
+                                                      4.036    14.789 r  core_i/ex_stage_i/mul.mult_i/int_result__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    14.791    core_i/ex_stage_i/mul.mult_i/int_result__0_n_106
+    DSP48_X0Y27          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    16.309 r  core_i/ex_stage_i/mul.mult_i/int_result__1/P[0]
+                         net (fo=2, routed)           1.044    17.352    core_i/ex_stage_i/mul.mult_i/int_result__1_n_105
+    SLICE_X11Y70         LUT2 (Prop_lut2_I0_O)        0.124    17.476 r  core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3/O
+                         net (fo=1, routed)           0.000    17.476    core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3_n_0
+    SLICE_X11Y70         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    18.026 r  core_i/ex_stage_i/mul.mult_i/int_result_carry/CO[3]
+                         net (fo=1, routed)           0.000    18.026    core_i/ex_stage_i/mul.mult_i/int_result_carry_n_0
+    SLICE_X11Y71         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    18.248 r  core_i/ex_stage_i/mul.mult_i/int_result_carry__0/O[0]
+                         net (fo=2, routed)           0.657    18.905    core_i/ex_stage_i/mul.mult_i/int_result__3__0[20]
+    SLICE_X10Y71         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.725    19.630 r  core_i/ex_stage_i/mul.mult_i/result_carry__4/CO[3]
+                         net (fo=1, routed)           0.000    19.630    core_i/ex_stage_i/mul.mult_i/result_carry__4_n_0
+    SLICE_X10Y72         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    19.869 r  core_i/ex_stage_i/mul.mult_i/result_carry__5/O[2]
+                         net (fo=4, routed)           0.703    20.572    core_i/id_stage_i/mul_result[26]
+    SLICE_X14Y76         LUT6 (Prop_lut6_I5_O)        0.301    20.873 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][26]_i_4/O
+                         net (fo=2, routed)           0.638    21.510    core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][26]_i_4_n_0
+    SLICE_X12Y75         LUT6 (Prop_lut6_I2_O)        0.124    21.634 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][26]_i_1/O
+                         net (fo=2, routed)           0.438    22.072    core_i/if_stage_i/id_ex_pipe_o_reg[alu_operand_a][31][22]
+    SLICE_X15Y76         LUT4 (Prop_lut4_I3_O)        0.124    22.196 r  core_i/if_stage_i/id_ex_pipe_o[alu_operand_a][26]_i_1/O
+                         net (fo=1, routed)           0.000    22.196    core_i/id_stage_i/id_ex_pipe_o_reg[alu_operand_a][31]_1[26]
+    SLICE_X15Y76         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[alu_operand_a][26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.924    20.924    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.091    21.015 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.509    22.525    core_i/id_stage_i/clk_gated_o
+    SLICE_X15Y76         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[alu_operand_a][26]/C
+                         clock pessimism              0.133    22.657    
+                         clock uncertainty           -0.035    22.622    
+    SLICE_X15Y76         FDCE (Setup_fdce_C_D)        0.031    22.653    core_i/id_stage_i/id_ex_pipe_o_reg[alu_operand_a][26]
+  -------------------------------------------------------------------
+                         required time                         22.653    
+                         arrival time                         -22.196    
+  -------------------------------------------------------------------
+                         slack                                  0.457    
+
+Slack (MET) :             0.475ns  (required time - arrival time)
+  Source:                 core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core_i/id_stage_i/id_ex_pipe_o_reg[operand_c][26]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        19.518ns  (logic 9.703ns (49.713%)  route 9.815ns (50.287%))
+  Logic Levels:           18  (CARRY4=4 DSP48E1=2 LUT2=1 LUT3=3 LUT4=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.048ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.526ns = ( 22.526 - 20.000 ) 
+    Source Clock Delay      (SCD):    2.706ns
+    Clock Pessimism Removal (CPR):    0.133ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.973     0.973    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.096     1.069 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.637     2.706    core_i/ex_stage_i/clk_gated_o
+    SLICE_X34Y61         FDCE                                         r  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y61         FDCE (Prop_fdce_C_Q)         0.518     3.224 f  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/Q
+                         net (fo=28, routed)          1.071     4.296    core_i/ex_stage_i/ex_wb_pipe[sys_en]
+    SLICE_X34Y62         LUT3 (Prop_lut3_I1_O)        0.150     4.446 f  core_i/ex_stage_i/debug_cause_q[0]_i_3/O
+                         net (fo=3, routed)           0.662     5.108    core_i/controller_i/controller_fsm_i/p_124_in
+    SLICE_X37Y62         LUT6 (Prop_lut6_I0_O)        0.328     5.436 f  core_i/controller_i/controller_fsm_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_9/O
+                         net (fo=1, routed)           0.821     6.257    core_i/ex_stage_i/gen_mhpmevent[3].gen_implemented_mhpmevent.mhpmevent_q_reg[3][15]
+    SLICE_X38Y63         LUT6 (Prop_lut6_I1_O)        0.124     6.381 r  core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7/O
+                         net (fo=10, routed)          0.742     7.123    core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7_n_0
+    SLICE_X39Y65         LUT3 (Prop_lut3_I1_O)        0.124     7.247 r  core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0/O
+                         net (fo=5, routed)           0.483     7.729    core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0_n_0
+    SLICE_X32Y65         LUT5 (Prop_lut5_I3_O)        0.124     7.853 r  core_i/ex_stage_i/divisor_q[31]_i_6/O
+                         net (fo=2, routed)           0.733     8.587    core_i/id_stage_i/ex_wb_pipe_o_reg[rf_we]
+    SLICE_X30Y64         LUT6 (Prop_lut6_I2_O)        0.124     8.711 r  core_i/id_stage_i/divisor_q[31]_i_3/O
+                         net (fo=8, routed)           0.603     9.314    core_i/id_stage_i/ctrl_fsm[halt_ex]
+    SLICE_X15Y65         LUT4 (Prop_lut4_I0_O)        0.124     9.438 r  core_i/id_stage_i/int_result_i_33/O
+                         net (fo=65, routed)          0.590    10.028    core_i/id_stage_i/int_result_i_33_n_0
+    SLICE_X14Y68         LUT5 (Prop_lut5_I0_O)        0.124    10.152 r  core_i/id_stage_i/int_result__0_i_5/O
+                         net (fo=1, routed)           0.601    10.753    core_i/ex_stage_i/mul.mult_i/op_a[12]
+    DSP48_X0Y26          DSP48E1 (Prop_dsp48e1_A[12]_PCOUT[47])
+                                                      4.036    14.789 r  core_i/ex_stage_i/mul.mult_i/int_result__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    14.791    core_i/ex_stage_i/mul.mult_i/int_result__0_n_106
+    DSP48_X0Y27          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    16.309 r  core_i/ex_stage_i/mul.mult_i/int_result__1/P[0]
+                         net (fo=2, routed)           1.044    17.352    core_i/ex_stage_i/mul.mult_i/int_result__1_n_105
+    SLICE_X11Y70         LUT2 (Prop_lut2_I0_O)        0.124    17.476 r  core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3/O
+                         net (fo=1, routed)           0.000    17.476    core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3_n_0
+    SLICE_X11Y70         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    18.026 r  core_i/ex_stage_i/mul.mult_i/int_result_carry/CO[3]
+                         net (fo=1, routed)           0.000    18.026    core_i/ex_stage_i/mul.mult_i/int_result_carry_n_0
+    SLICE_X11Y71         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    18.248 r  core_i/ex_stage_i/mul.mult_i/int_result_carry__0/O[0]
+                         net (fo=2, routed)           0.657    18.905    core_i/ex_stage_i/mul.mult_i/int_result__3__0[20]
+    SLICE_X10Y71         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.725    19.630 r  core_i/ex_stage_i/mul.mult_i/result_carry__4/CO[3]
+                         net (fo=1, routed)           0.000    19.630    core_i/ex_stage_i/mul.mult_i/result_carry__4_n_0
+    SLICE_X10Y72         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    19.869 r  core_i/ex_stage_i/mul.mult_i/result_carry__5/O[2]
+                         net (fo=4, routed)           0.703    20.572    core_i/id_stage_i/mul_result[26]
+    SLICE_X14Y76         LUT6 (Prop_lut6_I5_O)        0.301    20.873 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][26]_i_4/O
+                         net (fo=2, routed)           0.439    21.312    core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][26]_i_4_n_0
+    SLICE_X14Y77         LUT6 (Prop_lut6_I3_O)        0.124    21.436 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_b][26]_i_1/O
+                         net (fo=3, routed)           0.665    22.101    core_i/id_stage_i/cv32e40x_pc_target_i/id_ex_pipe_o_reg[operand_c][27]_0[22]
+    SLICE_X14Y77         LUT3 (Prop_lut3_I2_O)        0.124    22.225 r  core_i/id_stage_i/cv32e40x_pc_target_i/id_ex_pipe_o[operand_c][26]_i_1/O
+                         net (fo=1, routed)           0.000    22.225    core_i/id_stage_i/cv32e40x_pc_target_i_n_32
+    SLICE_X14Y77         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[operand_c][26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.924    20.924    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.091    21.015 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.510    22.526    core_i/id_stage_i/clk_gated_o
+    SLICE_X14Y77         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[operand_c][26]/C
+                         clock pessimism              0.133    22.658    
+                         clock uncertainty           -0.035    22.623    
+    SLICE_X14Y77         FDCE (Setup_fdce_C_D)        0.077    22.700    core_i/id_stage_i/id_ex_pipe_o_reg[operand_c][26]
+  -------------------------------------------------------------------
+                         required time                         22.700    
+                         arrival time                         -22.225    
+  -------------------------------------------------------------------
+                         slack                                  0.475    
+
+Slack (MET) :             0.493ns  (required time - arrival time)
+  Source:                 core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core_i/id_stage_i/id_ex_pipe_o_reg[operand_c][30]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        19.500ns  (logic 9.820ns (50.359%)  route 9.680ns (49.641%))
+  Logic Levels:           19  (CARRY4=5 DSP48E1=2 LUT2=1 LUT3=3 LUT4=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.525ns = ( 22.525 - 20.000 ) 
+    Source Clock Delay      (SCD):    2.706ns
+    Clock Pessimism Removal (CPR):    0.133ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.973     0.973    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.096     1.069 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.637     2.706    core_i/ex_stage_i/clk_gated_o
+    SLICE_X34Y61         FDCE                                         r  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y61         FDCE (Prop_fdce_C_Q)         0.518     3.224 f  core_i/ex_stage_i/ex_wb_pipe_o_reg[sys_en]/Q
+                         net (fo=28, routed)          1.071     4.296    core_i/ex_stage_i/ex_wb_pipe[sys_en]
+    SLICE_X34Y62         LUT3 (Prop_lut3_I1_O)        0.150     4.446 f  core_i/ex_stage_i/debug_cause_q[0]_i_3/O
+                         net (fo=3, routed)           0.662     5.108    core_i/controller_i/controller_fsm_i/p_124_in
+    SLICE_X37Y62         LUT6 (Prop_lut6_I0_O)        0.328     5.436 f  core_i/controller_i/controller_fsm_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_9/O
+                         net (fo=1, routed)           0.821     6.257    core_i/ex_stage_i/gen_mhpmevent[3].gen_implemented_mhpmevent.mhpmevent_q_reg[3][15]
+    SLICE_X38Y63         LUT6 (Prop_lut6_I1_O)        0.124     6.381 r  core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7/O
+                         net (fo=10, routed)          0.742     7.123    core_i/ex_stage_i/gen_csr[31].gen_unmasked.rdata_q[31]_i_7_n_0
+    SLICE_X39Y65         LUT3 (Prop_lut3_I1_O)        0.124     7.247 r  core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0/O
+                         net (fo=5, routed)           0.483     7.729    core_i/ex_stage_i/gen_csr[0].gen_unmasked.rdata_q[0]_i_2__0_n_0
+    SLICE_X32Y65         LUT5 (Prop_lut5_I3_O)        0.124     7.853 r  core_i/ex_stage_i/divisor_q[31]_i_6/O
+                         net (fo=2, routed)           0.733     8.587    core_i/id_stage_i/ex_wb_pipe_o_reg[rf_we]
+    SLICE_X30Y64         LUT6 (Prop_lut6_I2_O)        0.124     8.711 r  core_i/id_stage_i/divisor_q[31]_i_3/O
+                         net (fo=8, routed)           0.603     9.314    core_i/id_stage_i/ctrl_fsm[halt_ex]
+    SLICE_X15Y65         LUT4 (Prop_lut4_I0_O)        0.124     9.438 r  core_i/id_stage_i/int_result_i_33/O
+                         net (fo=65, routed)          0.590    10.028    core_i/id_stage_i/int_result_i_33_n_0
+    SLICE_X14Y68         LUT5 (Prop_lut5_I0_O)        0.124    10.152 r  core_i/id_stage_i/int_result__0_i_5/O
+                         net (fo=1, routed)           0.601    10.753    core_i/ex_stage_i/mul.mult_i/op_a[12]
+    DSP48_X0Y26          DSP48E1 (Prop_dsp48e1_A[12]_PCOUT[47])
+                                                      4.036    14.789 r  core_i/ex_stage_i/mul.mult_i/int_result__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    14.791    core_i/ex_stage_i/mul.mult_i/int_result__0_n_106
+    DSP48_X0Y27          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    16.309 r  core_i/ex_stage_i/mul.mult_i/int_result__1/P[0]
+                         net (fo=2, routed)           1.044    17.352    core_i/ex_stage_i/mul.mult_i/int_result__1_n_105
+    SLICE_X11Y70         LUT2 (Prop_lut2_I0_O)        0.124    17.476 r  core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3/O
+                         net (fo=1, routed)           0.000    17.476    core_i/ex_stage_i/mul.mult_i/int_result_carry_i_3_n_0
+    SLICE_X11Y70         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    18.026 r  core_i/ex_stage_i/mul.mult_i/int_result_carry/CO[3]
+                         net (fo=1, routed)           0.000    18.026    core_i/ex_stage_i/mul.mult_i/int_result_carry_n_0
+    SLICE_X11Y71         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    18.248 r  core_i/ex_stage_i/mul.mult_i/int_result_carry__0/O[0]
+                         net (fo=2, routed)           0.657    18.905    core_i/ex_stage_i/mul.mult_i/int_result__3__0[20]
+    SLICE_X10Y71         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.725    19.630 r  core_i/ex_stage_i/mul.mult_i/result_carry__4/CO[3]
+                         net (fo=1, routed)           0.000    19.630    core_i/ex_stage_i/mul.mult_i/result_carry__4_n_0
+    SLICE_X10Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    19.747 r  core_i/ex_stage_i/mul.mult_i/result_carry__5/CO[3]
+                         net (fo=1, routed)           0.000    19.747    core_i/ex_stage_i/mul.mult_i/result_carry__5_n_0
+    SLICE_X10Y73         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    19.986 r  core_i/ex_stage_i/mul.mult_i/result_carry__6/O[2]
+                         net (fo=4, routed)           0.678    20.664    core_i/id_stage_i/mul_result[30]
+    SLICE_X12Y75         LUT6 (Prop_lut6_I5_O)        0.301    20.965 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][30]_i_4/O
+                         net (fo=2, routed)           0.466    21.431    core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_a][30]_i_4_n_0
+    SLICE_X12Y75         LUT6 (Prop_lut6_I3_O)        0.124    21.555 r  core_i/id_stage_i/id_ex_pipe_o[muldiv_operand_b][30]_i_1/O
+                         net (fo=3, routed)           0.528    22.082    core_i/if_stage_i/D[26]
+    SLICE_X14Y76         LUT3 (Prop_lut3_I2_O)        0.124    22.206 r  core_i/if_stage_i/id_ex_pipe_o[operand_c][30]_i_1/O
+                         net (fo=1, routed)           0.000    22.206    core_i/id_stage_i/id_ex_pipe_o_reg[operand_c][30]_0[2]
+    SLICE_X14Y76         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[operand_c][30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  
+                                                      0.000    20.000 r  clk_i (IN)
+                         net (fo=2, unset)            0.924    20.924    core_i/sleep_unit_i/core_clock_gate_i/clk_i
+    BUFGCTRL_X0Y16       BUFGCTRL (Prop_bufgctrl_I0_O)
+                                                      0.091    21.015 r  core_i/sleep_unit_i/core_clock_gate_i/bufgce_i/O
+                         net (fo=2439, routed)        1.509    22.525    core_i/id_stage_i/clk_gated_o
+    SLICE_X14Y76         FDCE                                         r  core_i/id_stage_i/id_ex_pipe_o_reg[operand_c][30]/C
+                         clock pessimism              0.133    22.657    
+                         clock uncertainty           -0.035    22.622    
+    SLICE_X14Y76         FDCE (Setup_fdce_C_D)        0.077    22.699    core_i/id_stage_i/id_ex_pipe_o_reg[operand_c][30]
+  -------------------------------------------------------------------
+                         required time                         22.699    
+                         arrival time                         -22.206    
+  -------------------------------------------------------------------
+                         slack                                  0.493    
+
+
+
+
