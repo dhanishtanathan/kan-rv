@@ -1,0 +1,4 @@
+KANRV bench=airfoil variant=rvv_it1 samples=301 mismatches=0
+TOTAL cycles=1235206 instret=1235205
+SETUP cycles=7 instret=7
+RUN variant=rvv_it1 bench=airfoil target=spike profile=0 limit=0 exit=0 wall_s=.082538784

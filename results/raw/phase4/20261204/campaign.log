@@ -1,0 +1,12 @@
+campaign phase=phase4 tag=20261204 start-utc=2026-12-03T19:01:57Z configs=rvv:spike:0:rvv_it1 rvv:spike:0:rvv_it2 rvv:spike:0:rvv_it3
+rvv_it1_airfoil_spike exit=0 KANRV bench=airfoil variant=rvv_it1 samples=301 mismatches=0 TOTAL cycles=1235206 instret=1235205 RUN variant=rvv_it1 bench=airfoil target=spike profile=0 limit=0 exit=0 wall_s=.082538784 
+rvv_it1_wine_spike exit=0 KANRV bench=wine variant=rvv_it1 samples=320 mismatches=0 TOTAL cycles=1251672 instret=1251671 RUN variant=rvv_it1 bench=wine target=spike profile=0 limit=0 exit=0 wall_s=.088062747 
+rvv_it1_toyfn_spike exit=0 KANRV bench=toyfn variant=rvv_it1 samples=600 mismatches=0 TOTAL cycles=1674582 instret=1674581 RUN variant=rvv_it1 bench=toyfn target=spike profile=0 limit=0 exit=0 wall_s=.096027169 
+rvv_it2_airfoil_spike exit=0 KANRV bench=airfoil variant=rvv_it2 samples=301 mismatches=0 TOTAL cycles=977966 instret=977965 RUN variant=rvv_it2 bench=airfoil target=spike profile=0 limit=0 exit=0 wall_s=.099958736 
+rvv_it2_wine_spike exit=0 KANRV bench=wine variant=rvv_it2 samples=320 mismatches=0 TOTAL cycles=1033617 instret=1033616 RUN variant=rvv_it2 bench=wine target=spike profile=0 limit=0 exit=0 wall_s=.110898584 
+rvv_it2_toyfn_spike exit=0 KANRV bench=toyfn variant=rvv_it2 samples=600 mismatches=0 TOTAL cycles=1442417 instret=1442416 RUN variant=rvv_it2 bench=toyfn target=spike profile=0 limit=0 exit=0 wall_s=.116450916 
+rvv_it3_airfoil_spike exit=0 KANRV bench=airfoil variant=rvv_it3 samples=301 mismatches=0 TOTAL cycles=914154 instret=914153 RUN variant=rvv_it3 bench=airfoil target=spike profile=0 limit=0 exit=0 wall_s=.125703926 
+rvv_it3_wine_spike exit=0 KANRV bench=wine variant=rvv_it3 samples=320 mismatches=0 TOTAL cycles=960337 instret=960336 RUN variant=rvv_it3 bench=wine target=spike profile=0 limit=0 exit=0 wall_s=.124098966 
+rvv_it3_toyfn_spike exit=0 KANRV bench=toyfn variant=rvv_it3 samples=600 mismatches=0 TOTAL cycles=1657817 instret=1657816 RUN variant=rvv_it3 bench=toyfn target=spike profile=0 limit=0 exit=0 wall_s=.162014339 
+wrote /mnt/c/Users/Lenovo/RISC-V KAN/results/raw/phase4/20261204/runs.csv: 18 rows from 9 logs
+end-utc=2026-12-03T19:02:10Z wall-s=13 failed-runs=0

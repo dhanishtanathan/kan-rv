@@ -1,0 +1,13 @@
+whole-register spill/fill instructions (vs[1248]r.v, vl[1248]re*.v) in the disassembly of each full-sample Spike build; 2026-12-03T19:10:27Z
+rvv_it1 airfoil spill_fill=0 vsetvli=18
+rvv_it1 wine spill_fill=0 vsetvli=17
+rvv_it1 toyfn spill_fill=0 vsetvli=18
+rvv_it2 airfoil spill_fill=2 vsetvli=18
+rvv_it2 wine spill_fill=2 vsetvli=17
+rvv_it2 toyfn spill_fill=2 vsetvli=18
+rvv_it3 airfoil spill_fill=84 vsetvli=49
+rvv_it3 wine spill_fill=84 vsetvli=48
+rvv_it3 toyfn spill_fill=84 vsetvli=49
+rvv_it4 airfoil spill_fill=33 vsetvli=22
+rvv_it4 wine spill_fill=33 vsetvli=22
+rvv_it4 toyfn spill_fill=33 vsetvli=22

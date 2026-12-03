@@ -1,0 +1,6 @@
+campaign phase=phase4 tag=20261204_it4 start-utc=2026-12-03T19:04:04Z configs=rvv:spike:0:rvv_it4
+rvv_it4_airfoil_spike exit=0 KANRV bench=airfoil variant=rvv_it4 samples=301 mismatches=0 TOTAL cycles=798269 instret=798268 RUN variant=rvv_it4 bench=airfoil target=spike profile=0 limit=0 exit=0 wall_s=.103369861 
+rvv_it4_wine_spike exit=0 KANRV bench=wine variant=rvv_it4 samples=320 mismatches=0 TOTAL cycles=1082897 instret=1082896 RUN variant=rvv_it4 bench=wine target=spike profile=0 limit=0 exit=0 wall_s=.131712405 
+rvv_it4_toyfn_spike exit=0 KANRV bench=toyfn variant=rvv_it4 samples=600 mismatches=0 TOTAL cycles=1419017 instret=1419016 RUN variant=rvv_it4 bench=toyfn target=spike profile=0 limit=0 exit=0 wall_s=.135552706 
+wrote /mnt/c/Users/Lenovo/RISC-V KAN/results/raw/phase4/20261204_it4/runs.csv: 6 rows from 3 logs
+end-utc=2026-12-03T19:04:09Z wall-s=5 failed-runs=0

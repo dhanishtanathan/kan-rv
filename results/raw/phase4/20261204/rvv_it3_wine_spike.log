@@ -1,0 +1,4 @@
+KANRV bench=wine variant=rvv_it3 samples=320 mismatches=0
+TOTAL cycles=960337 instret=960336
+SETUP cycles=1281 instret=1281
+RUN variant=rvv_it3 bench=wine target=spike profile=0 limit=0 exit=0 wall_s=.124098966

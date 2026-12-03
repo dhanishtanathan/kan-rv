@@ -1,0 +1,53 @@
+start-utc: 2026-12-03T19:06:26Z limit=20
+wrote /home/dhanishta/build/kanrv/kernels/gen/airfoil_20.h: airfoil, 20 samples, widths [5, 8, 1]
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it1_airfoil_spike.elf has a LOAD segment with RWX permissions
+wrote /home/dhanishta/build/kanrv/kernels/gen/wine_20.h: wine, 20 samples, widths [11, 4, 1]
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it1_wine_spike.elf has a LOAD segment with RWX permissions
+wrote /home/dhanishta/build/kanrv/kernels/gen/toyfn_20.h: toyfn, 20 samples, widths [2, 5, 1]
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it1_toyfn_spike.elf has a LOAD segment with RWX permissions
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it2_airfoil_spike.elf has a LOAD segment with RWX permissions
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it2_wine_spike.elf has a LOAD segment with RWX permissions
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it2_toyfn_spike.elf has a LOAD segment with RWX permissions
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it3_airfoil_spike.elf has a LOAD segment with RWX permissions
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it3_wine_spike.elf has a LOAD segment with RWX permissions
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it3_toyfn_spike.elf has a LOAD segment with RWX permissions
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it4_airfoil_spike.elf has a LOAD segment with RWX permissions
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it4_wine_spike.elf has a LOAD segment with RWX permissions
+/home/dhanishta/build/kanrv/repo/sw/kernels/common/bench_main.c:31:26: warning: 'region_names' defined but not used [-Wunused-const-variable=]
+   31 | static const char *const region_names[R_N] = {
+      |                          ^~~~~~~~~~~~
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/kernels/rvv_it4_toyfn_spike.elf has a LOAD segment with RWX permissions
+end-utc: 2026-12-03T19:07:18Z

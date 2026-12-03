@@ -1,0 +1,7 @@
+bench,variant,target,profile,samples,mismatches,exit,kind,region,cycles,instret,probes,log
+airfoil,rvv_it4,spike,0,301,0,0,TOTAL,,798269,798268,,rvv_it4_airfoil_spike.log
+airfoil,rvv_it4,spike,0,301,0,0,SETUP,,1149,1149,,rvv_it4_airfoil_spike.log
+toyfn,rvv_it4,spike,0,600,0,0,TOTAL,,1419017,1419016,,rvv_it4_toyfn_spike.log
+toyfn,rvv_it4,spike,0,600,0,0,SETUP,,588,588,,rvv_it4_toyfn_spike.log
+wine,rvv_it4,spike,0,320,0,0,TOTAL,,1082897,1082896,,rvv_it4_wine_spike.log
+wine,rvv_it4,spike,0,320,0,0,SETUP,,1281,1281,,rvv_it4_wine_spike.log
