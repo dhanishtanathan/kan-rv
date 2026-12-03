@@ -1,0 +1,52 @@
+=== CP-0.2: cv32e40x 0.10.0 -- Verilator lint + hello boot ===
+date-utc: 2026-07-20T13:56:13Z
+verilator: Verilator 5.024 2024-04-05 rev v5.024
+core commit: 18c88fd78a37f270c8301c552f5fd0f564d0ab20
+gcc: riscv32-unknown-elf-gcc (g6afcc4f6da9) 16.1.0
+
+--- resolve manifest (rtl + sim clock gate; rvfi/wrapper excluded:
+    behavioral tracing only, not part of the synthesizable core) ---
+sv files in flist: 46
+
+--- lint: verilator --lint-only --top-module cv32e40x_core ---
+waivers: hw/tb/verilator/cv32e40x_waivers.vlt (pinned upstream core
+only; per-category justifications in the file; project RTL under
+hw/kanfu and hw/tb gets NO waivers)
+- V e r i l a t i o n   R e p o r t: Verilator 5.024 2024-04-05 rev v5.024
+- Verilator: Built from 17.685 MB sources in 47 modules, into 2.454 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 1.467 s (elab=0.156, cvt=0.555, bld=0.000); cpu 0.000 s on 1 threads; alloced 36.305 MB
+lint exit code: 0
+CP-0.2 LINT: CLEAN (zero messages outside the documented waivers)
+
+--- build hello for RTL (rv32imc_zicsr / ilp32, MMIO console) ---
+CFLAGS: -march=rv32imc_zicsr -mabi=ilp32 -O2 -g -ffreestanding -nostartfiles -nostdlib -Wall -Wextra
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/phase0/rtl/hello_rtl.elf has a LOAD segment with RWX permissions
+   text	   data	    bss	    dec	    hex	filename
+    499	      3	      0	    502	    1f6	/home/dhanishta/build/kanrv/phase0/rtl/hello_rtl.elf
+hex words: 126
+
+--- verilate + build simulation ---
+ccache g++   -I.  -MMD -I/home/dhanishta/tools/share/verilator/include -I/home/dhanishta/tools/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtb_top__pch.h.slow -c -o Vtb_top_cv32e40x_if_c_obi__DepSet_he30a61b2__0__Slow.o Vtb_top_cv32e40x_if_c_obi__DepSet_he30a61b2__0__Slow.cpp
+ccache g++   -I.  -MMD -I/home/dhanishta/tools/share/verilator/include -I/home/dhanishta/tools/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtb_top__pch.h.slow -c -o Vtb_top__Syms.o Vtb_top__Syms.cpp
+ccache g++ -Os  -I.  -MMD -I/home/dhanishta/tools/share/verilator/include -I/home/dhanishta/tools/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtb_top__pch.h.fast -c -o Vtb_top.o Vtb_top.cpp
+ccache g++ -Os  -I.  -MMD -I/home/dhanishta/tools/share/verilator/include -I/home/dhanishta/tools/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtb_top__pch.h.fast -c -o Vtb_top___024root__DepSet_h7f86b803__0.o Vtb_top___024root__DepSet_h7f86b803__0.cpp
+ccache g++ -Os  -I.  -MMD -I/home/dhanishta/tools/share/verilator/include -I/home/dhanishta/tools/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtb_top__pch.h.fast -c -o Vtb_top___024root__DepSet_h7f86b803__1.o Vtb_top___024root__DepSet_h7f86b803__1.cpp
+ccache g++ -Os  -I.  -MMD -I/home/dhanishta/tools/share/verilator/include -I/home/dhanishta/tools/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtb_top__pch.h.fast -c -o Vtb_top___024root__DepSet_h9ad02603__0.o Vtb_top___024root__DepSet_h9ad02603__0.cpp
+ccache g++ -Os  -I.  -MMD -I/home/dhanishta/tools/share/verilator/include -I/home/dhanishta/tools/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtb_top__pch.h.fast -c -o Vtb_top___024root__DepSet_h9ad02603__1.o Vtb_top___024root__DepSet_h9ad02603__1.cpp
+ccache g++ -Os  -I.  -MMD -I/home/dhanishta/tools/share/verilator/include -I/home/dhanishta/tools/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtb_top__pch.h.fast -c -o Vtb_top_cv32e40x_if_c_obi__DepSet_he30a61b2__0.o Vtb_top_cv32e40x_if_c_obi__DepSet_he30a61b2__0.cpp
+Archive ar -rcs Vtb_top__ALL.a Vtb_top.o Vtb_top___024root__DepSet_h7f86b803__0.o Vtb_top___024root__DepSet_h7f86b803__1.o Vtb_top___024root__DepSet_h9ad02603__0.o Vtb_top___024root__DepSet_h9ad02603__1.o Vtb_top_cv32e40x_if_c_obi__DepSet_he30a61b2__0.o Vtb_top__ConstPool_0.o Vtb_top___024root__Slow.o Vtb_top___024root__DepSet_h7f86b803__0__Slow.o Vtb_top___024root__DepSet_h9ad02603__0__Slow.o Vtb_top_cv32e40x_if_c_obi__Slow.o Vtb_top_cv32e40x_if_c_obi__DepSet_he30a61b2__0__Slow.o Vtb_top__Syms.o
+g++    tb_main.o verilated.o verilated_threads.o Vtb_top__ALL.a    -pthread -lpthread -latomic   -o tb_cv32e40x
+rm Vtb_top__ALL.verilator_deplist.tmp
+make: Leaving directory '/home/dhanishta/build/kanrv/phase0/rtl/obj_dir'
+- V e r i l a t i o n   R e p o r t: Verilator 5.024 2024-04-05 rev v5.024
+- Verilator: Built from 18.339 MB sources in 48 modules, into 2.684 MB in 13 C++ files needing 0.003 MB
+- Verilator: Walltime 9.688 s (elab=0.187, cvt=0.735, bld=7.612); cpu 0.000 s on 8 threads; alloced 58.434 MB
+sim build: OK
+
+--- run: tb_cv32e40x +firmware=hello_rtl.hex ---
+[tb] loaded firmware: /home/dhanishta/build/kanrv/phase0/rtl/hello_rtl.hex
+Hello, KAN-RV: rv32 toolchain and simulator are alive.
+[tb] program exited: code=0 after 432 cycles
+sim exit code: 0
+
+CP-0.2 RESULT: PASS (lint clean AND RTL hello booted, exit 0)

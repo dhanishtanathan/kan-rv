@@ -1,0 +1,767 @@
+=== CP-0.2: cv32e40x 0.10.0 -- Verilator lint + hello boot ===
+date-utc: 2026-07-20T13:51:01Z
+verilator: Verilator 5.024 2024-04-05 rev v5.024
+core commit: 18c88fd78a37f270c8301c552f5fd0f564d0ab20
+gcc: riscv32-unknown-elf-gcc (g6afcc4f6da9) 16.1.0
+
+--- resolve manifest (rtl + sim clock gate; rvfi/wrapper excluded:
+    behavioral tracing only, not part of the synthesizable core) ---
+sv files in flist: 46
+
+--- lint: verilator --lint-only --top-module cv32e40x_core ---
+%Warning-IMPLICIT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:514:14: Signal definition not found, creating implicitly: 'tdata1_n'
+                                                                                                 : ... Suggested alternative: 'tdata2_n'
+  514 |       assign tdata1_n = '0;
+      |              ^~~~~~~~
+                   ... For warning description see https://verilator.org/warn/IMPLICIT?v=5.024
+                   ... Use "/* verilator lint_off IMPLICIT */" and lint_on around source to disable this message.
+%Warning-IMPLICIT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ex_stage.sv:465:10: Signal definition not found, creating implicitly: 'clic_ptr_valid'
+                                                                                           : ... Suggested alternative: 'instr_valid'
+  465 |   assign clic_ptr_valid = 1'b1;
+      |          ^~~~~~~~~~~~~~
+%Warning-IMPLICIT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ex_stage.sv:466:10: Signal definition not found, creating implicitly: 'mret_ptr_valid'
+                                                                                           : ... Suggested alternative: 'clic_ptr_valid'
+  466 |   assign mret_ptr_valid = 1'b1;
+      |          ^~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1672:65: Operator SHIFTL expects 32 bits on the LHS, but LHS's VARREF 'MHPMCOUNTERS_MASK' generates 29 bits.
+                                                                                                   : ... note: In instance 'cv32e40x_core.cs_registers_i'
+ 1672 |   localparam bit [31:0] MCOUNTINHIBIT_MASK = (MHPMCOUNTERS_MASK << 3) | 3'b101;
+      |                                                                 ^~
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1672:71: Operator OR expects 32 bits on the RHS, but RHS's CONST '3'h5' generates 3 bits.
+                                                                                                   : ... note: In instance 'cv32e40x_core.cs_registers_i'
+ 1672 |   localparam bit [31:0] MCOUNTINHIBIT_MASK = (MHPMCOUNTERS_MASK << 3) | 3'b101;
+      |                                                                       ^
+%Warning-WIDTHTRUNC: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_pma.sv:102:5: Logical operator GENIF expects 1 bit on the If, but If's VARREF 'A_EXT' generates 2 bits.
+                                                                                       : ... note: In instance 'cv32e40x_core.if_stage_i.mpu_i.pma_i'
+  102 |     if (A_EXT) begin: pma_atomic
+      |     ^~
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:137:41: Operator SUB expects 32 or 3 bits on the RHS, but RHS's VARREF 'pop_q' generates 1 bits.
+                                                                                                      : ... note: In instance 'cv32e40x_core.if_stage_i.prefetch_unit_i.alignment_buffer_i'
+  137 |                          (((instr_cnt_q - pop_q) == 'd0)                             ||
+      |                                         ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:138:40: Operator SUB expects 32 or 3 bits on the RHS, but RHS's VARREF 'pop_q' generates 1 bits.
+                                                                                                      : ... note: In instance 'cv32e40x_core.if_stage_i.prefetch_unit_i.alignment_buffer_i'
+  138 |                          ((instr_cnt_q - pop_q) == 'd1 && outstanding_cnt_q == ALBUF_CNT_WIDTH'(0)) ||
+      |                                        ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:297:16: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'wptr' generates 2 bits.
+                                                                                                      : ... note: In instance 'cv32e40x_core.if_stage_i.prefetch_unit_i.alignment_buffer_i'
+  297 |       if (wptr < (ALBUF_DEPTH-1)) begin
+      |                ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:330:16: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'rptr' generates 2 bits.
+                                                                                                      : ... note: In instance 'cv32e40x_core.if_stage_i.prefetch_unit_i.alignment_buffer_i'
+  330 |       if (rptr < (ALBUF_DEPTH-1)) begin
+      |                ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:347:18: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'rptr' generates 2 bits.
+                                                                                                      : ... note: In instance 'cv32e40x_core.if_stage_i.prefetch_unit_i.alignment_buffer_i'
+  347 |         if (rptr < (ALBUF_DEPTH-1)) begin
+      |                  ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:366:14: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'rptr' generates 2 bits.
+                                                                                                      : ... note: In instance 'cv32e40x_core.if_stage_i.prefetch_unit_i.alignment_buffer_i'
+  366 |     if (rptr < (ALBUF_DEPTH-1)) begin
+      |              ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:390:57: Operator COND expects 3 bits on the Conditional True, but Conditional True's CONST '2'h1' generates 2 bits.
+                                                                                                      : ... note: In instance 'cv32e40x_core.if_stage_i.prefetch_unit_i.alignment_buffer_i'
+  390 |       instr_cnt_n = instr_cnt_q + n_pushed_ins - (pop_q ? ALBUF_CNT_WIDTH'(1) : ALBUF_CNT_WIDTH'(0));
+      |                                                         ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:390:57: Operator COND expects 3 bits on the Conditional False, but Conditional False's CONST '2'h0' generates 2 bits.
+                                                                                                      : ... note: In instance 'cv32e40x_core.if_stage_i.prefetch_unit_i.alignment_buffer_i'
+  390 |       instr_cnt_n = instr_cnt_q + n_pushed_ins - (pop_q ? ALBUF_CNT_WIDTH'(1) : ALBUF_CNT_WIDTH'(0));
+      |                                                         ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:533:25: Operator ASSIGNDLY expects 105 bits on the Assign RHS, but Assign RHS's VARREF 'INST_RESP_RESET_VAL' generates 35 bits.
+                                                                                                      : ... note: In instance 'cv32e40x_core.if_stage_i.prefetch_unit_i.alignment_buffer_i'
+  533 |       resp_q            <= INST_RESP_RESET_VAL;
+      |                         ^~
+%Warning-WIDTHTRUNC: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:50:27: Operator ASSIGNW expects 5 bits on the Assign RHS, but Assign RHS's UNSIGNED generates 32 bits.
+                                                                                          : ... note: In instance 'cv32e40x_core.ex_stage_i.alu_i.ff_one_i'
+   50 |       assign index_lut[j] = $unsigned(j);
+      |                           ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alu.sv:280:39: Operator COND expects 6 bits on the Conditional False, but Conditional False's VARREF 'ff1_result' generates 5 bits.
+                                                                                         : ... note: In instance 'cv32e40x_core.ex_stage_i.alu_i'
+  280 |   assign div_clz_result_o = ff_no_one ? 6'd32 : ff1_result;
+      |                                       ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:237:71: Operator SHIFTL expects 12 bits on the LHS, but LHS's SEL generates 2 bits.
+                                                                                               : ... note: In instance 'cv32e40x_core.if_stage_i.gen_seq.sequencer_i'
+  237 |   assign decode.total_stack_adj = decode.stack_adj_base + (instr[3:2] << 4);
+      |                                                                       ^~
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:244:50: Operator ADD expects 12 bits on the LHS, but LHS's VARREF 'instr_cnt_q' generates 4 bits.
+                                                                                               : ... note: In instance 'cv32e40x_core.if_stage_i.gen_seq.sequencer_i'
+  244 |         decode.current_stack_adj = -{{instr_cnt_q+12'b1}<<2};
+      |                                                  ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:249:81: Operator SHIFTL expects 12 bits on the LHS, but LHS's REPLICATE generates 5 bits.
+                                                                                               : ... note: In instance 'cv32e40x_core.if_stage_i.gen_seq.sequencer_i'
+  249 |         decode.current_stack_adj = decode.total_stack_adj-12'({instr_cnt_q+5'b1}<<2);
+      |                                                                                 ^~
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_lsu_response_filter.sv:158:47: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'bus_cnt_q' generates 2 bits.
+                                                                                                         : ... note: In instance 'cv32e40x_core.load_store_unit_i.response_filter_i'
+  158 |   assign ready_o      = ready_i && (bus_cnt_q < DEPTH);
+      |                                               ^
+%Warning-WIDTHEXPAND: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_lsu_response_filter.sv:159:47: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'bus_cnt_q' generates 2 bits.
+                                                                                                         : ... note: In instance 'cv32e40x_core.load_store_unit_i.response_filter_i'
+  159 |   assign valid_o      = valid_i && (bus_cnt_q < DEPTH);
+      |                                               ^
+%Warning-WIDTHTRUNC: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_int_controller.sv:107:58: Operator ASSIGN expects 5 bits on the Assign RHS, but Assign RHS's VARREF 'CSR_MEIX_BIT' generates 32 bits.
+                                                                                                   : ... note: In instance 'cv32e40x_core.gen_basic_interrupt.int_controller_i'
+  107 |     else if (irq_local_qual[CSR_MEIX_BIT]) irq_id_ctrl_o = CSR_MEIX_BIT;         
+      |                                                          ^
+%Warning-WIDTHTRUNC: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_int_controller.sv:108:58: Operator ASSIGN expects 5 bits on the Assign RHS, but Assign RHS's VARREF 'CSR_MSIX_BIT' generates 32 bits.
+                                                                                                   : ... note: In instance 'cv32e40x_core.gen_basic_interrupt.int_controller_i'
+  108 |     else if (irq_local_qual[CSR_MSIX_BIT]) irq_id_ctrl_o = CSR_MSIX_BIT;         
+      |                                                          ^
+%Warning-WIDTHTRUNC: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_int_controller.sv:109:58: Operator ASSIGN expects 5 bits on the Assign RHS, but Assign RHS's VARREF 'CSR_MTIX_BIT' generates 32 bits.
+                                                                                                   : ... note: In instance 'cv32e40x_core.gen_basic_interrupt.int_controller_i'
+  109 |     else                                   irq_id_ctrl_o = CSR_MTIX_BIT;         
+      |                                                          ^
+%Warning-COMBDLY: /home/dhanishta/build/kanrv/repo/hw/core/rtl/../bhv/cv32e40x_sim_clock_gate.sv:31:15: Non-blocking assignment '<=' in combinational logic process
+                                                                                                      : ... This will be executed as a blocking assignment '='!
+   31 |        clk_en <= en_i | scan_cg_en_i;
+      |               ^~
+                  *** See https://verilator.org/warn/COMBDLY before disabling this,
+                  else you may end up with different sim results.
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:274:33: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.hpm_events'
+  274 |   logic [NUM_HPM_EVENTS-1:0]    hpm_events;                                      
+      |                                 ^~~~~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1705:36: ... Location of blocking assignment
+ 1705 |         assign hpm_events[hpm_idx] = hpm_events_raw[hpm_idx];
+      |                                    ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1698:35: ... Location of nonblocking assignment
+ 1698 |               hpm_events[hpm_idx] <= hpm_events_raw[hpm_idx];
+      |                                   ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:274:33: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.hpm_events'
+  274 |   logic [NUM_HPM_EVENTS-1:0]    hpm_events;                                      
+      |                                 ^~~~~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1705:36: ... Location of blocking assignment
+ 1705 |         assign hpm_events[hpm_idx] = hpm_events_raw[hpm_idx];
+      |                                    ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1695:33: ... Location of nonblocking assignment
+ 1695 |             hpm_events[hpm_idx] <= 1'b0;
+      |                                 ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:268:33: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.mhpmcounter_q'
+  268 |   logic [31:0] [63:0]           mhpmcounter_q;                                   
+      |                                 ^~~~~~~~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1876:40: ... Location of blocking assignment
+ 1876 |         assign mhpmcounter_q[cnt_gidx] = 'b0;
+      |                                        ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1884:45: ... Location of nonblocking assignment
+ 1884 |               mhpmcounter_q[cnt_gidx][31:0] <= mhpmcounter_n[cnt_gidx][31:0];
+      |                                             ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:268:33: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.mhpmcounter_q'
+  268 |   logic [31:0] [63:0]           mhpmcounter_q;                                   
+      |                                 ^~~~~~~~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1876:40: ... Location of blocking assignment
+ 1876 |         assign mhpmcounter_q[cnt_gidx] = 'b0;
+      |                                        ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1887:46: ... Location of nonblocking assignment
+ 1887 |               mhpmcounter_q[cnt_gidx][63:32] <= mhpmcounter_n[cnt_gidx][63:32];
+      |                                              ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:268:33: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.mhpmcounter_q'
+  268 |   logic [31:0] [63:0]           mhpmcounter_q;                                   
+      |                                 ^~~~~~~~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1876:40: ... Location of blocking assignment
+ 1876 |         assign mhpmcounter_q[cnt_gidx] = 'b0;
+      |                                        ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1881:37: ... Location of nonblocking assignment
+ 1881 |             mhpmcounter_q[cnt_gidx] <= 'b0;
+      |                                     ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:272:33: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.mhpmevent_q'
+  272 |   logic [31:0] [31:0]           mhpmevent_q, mhpmevent_n, mhpmevent_rdata;       
+      |                                 ^~~~~~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1903:40: ... Location of blocking assignment
+ 1903 |           assign mhpmevent_q[evt_gidx] = 'b0;
+      |                                        ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_cs_registers.sv:1916:60: ... Location of nonblocking assignment
+ 1916 |                 mhpmevent_q[evt_gidx][NUM_HPM_EVENTS-1:0]  <= mhpmevent_n[evt_gidx][NUM_HPM_EVENTS-1:0] ;
+      |                                                            ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.jvt_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:33:24: ... Location of nonblocking assignment
+   33 |             rdata_q[i] <= wr_data_i[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.jvt_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:31:24: ... Location of nonblocking assignment
+   31 |             rdata_q[i] <= RESETVALUE[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.mepc_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:33:24: ... Location of nonblocking assignment
+   33 |             rdata_q[i] <= wr_data_i[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.mepc_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:31:24: ... Location of nonblocking assignment
+   31 |             rdata_q[i] <= RESETVALUE[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.mstatus_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:33:24: ... Location of nonblocking assignment
+   33 |             rdata_q[i] <= wr_data_i[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.mstatus_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:31:24: ... Location of nonblocking assignment
+   31 |             rdata_q[i] <= RESETVALUE[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.gen_debug_csr.dcsr_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:33:24: ... Location of nonblocking assignment
+   33 |             rdata_q[i] <= wr_data_i[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.gen_debug_csr.dcsr_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:31:24: ... Location of nonblocking assignment
+   31 |             rdata_q[i] <= RESETVALUE[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.gen_debug_csr.dpc_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:33:24: ... Location of nonblocking assignment
+   33 |             rdata_q[i] <= wr_data_i[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.gen_debug_csr.dpc_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:31:24: ... Location of nonblocking assignment
+   31 |             rdata_q[i] <= RESETVALUE[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.basic_mode_csrs.mcause_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:33:24: ... Location of nonblocking assignment
+   33 |             rdata_q[i] <= wr_data_i[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.basic_mode_csrs.mcause_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:31:24: ... Location of nonblocking assignment
+   31 |             rdata_q[i] <= RESETVALUE[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.basic_mode_csrs.mtvec_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:33:24: ... Location of nonblocking assignment
+   33 |             rdata_q[i] <= wr_data_i[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.basic_mode_csrs.mtvec_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:31:24: ... Location of nonblocking assignment
+   31 |             rdata_q[i] <= RESETVALUE[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.basic_mode_csrs.mie_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:33:24: ... Location of nonblocking assignment
+   33 |             rdata_q[i] <= wr_data_i[i];
+      |                        ^~
+%Error-BLKANDNBLK: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:23:21: Unsupported: Blocked and non-blocking assignments to same variable: 'cv32e40x_core.cs_registers_i.basic_mode_csrs.mie_csr_i.rdata_q'
+   23 |   logic [WIDTH-1:0] rdata_q;
+      |                     ^~~~~~~
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:38:27: ... Location of blocking assignment
+   38 |         assign rdata_q[i] = RESETVALUE[i];
+      |                           ^
+                   /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_csr.sv:31:24: ... Location of nonblocking assignment
+   31 |             rdata_q[i] <= RESETVALUE[i];
+      |                        ^~
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:154:19: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.load_store_unit_i.bus_trans_valid'
+  154 |   logic           bus_trans_valid;
+      |                   ^~~~~~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:154:19:      Example path: cv32e40x_core.load_store_unit_i.bus_trans_valid
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:582:45:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.ctrl_fsm'
+  184 |   ctrl_fsm_t   ctrl_fsm;
+      |                ^~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:63:24: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.if_stage_i.gen_seq.sequencer_i.decode'
+   63 |   pushpop_decode_s     decode;              
+      |                        ^~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:63:24:      Example path: cv32e40x_core.if_stage_i.gen_seq.sequencer_i.decode
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:240:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:63:24:      Example path: cv32e40x_core.if_stage_i.gen_seq.sequencer_i.decode
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:290:16: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.id_ready'
+  290 |   logic        id_ready;
+      |                ^~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:290:16:      Example path: cv32e40x_core.id_ready
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:260:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:80:24:      Example path: cv32e40x_core.if_stage_i.gen_seq.sequencer_i.seq_last_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:439:22:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:152:22:      Example path: cv32e40x_core.if_stage_i.seq_last
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:334:20:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:198:16:      Example path: cv32e40x_core.last_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:183:16: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.ctrl_byp'
+  183 |   ctrl_byp_t   ctrl_byp;
+      |                ^~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:183:16:      Example path: cv32e40x_core.ctrl_byp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alu_b_cpop.sv:34:21: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.ex_stage_i.alu_i.alu_b_cpop_i.sum'
+   34 |   logic [31:0][5:0] sum;
+      |                     ^~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alu_b_cpop.sv:34:21:      Example path: cv32e40x_core.ex_stage_i.alu_i.alu_b_cpop_i.sum
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alu_b_cpop.sv:39:26:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alu_b_cpop.sv:34:21:      Example path: cv32e40x_core.ex_stage_i.alu_i.alu_b_cpop_i.sum
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:292:16: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.wb_ready'
+  292 |   logic        wb_ready;
+      |                ^~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:292:16:      Example path: cv32e40x_core.wb_ready
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_div.sv:213:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ex_stage.sv:95:19:      Example path: cv32e40x_core.ex_stage_i.div_ready
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ex_stage.sv:472:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:291:16:      Example path: cv32e40x_core.ex_ready
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_id_stage.sv:674:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:290:16:      Example path: cv32e40x_core.id_ready
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:260:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:80:24:      Example path: cv32e40x_core.if_stage_i.gen_seq.sequencer_i.seq_last_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_sequencer.sv:439:22:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:152:22:      Example path: cv32e40x_core.if_stage_i.seq_last
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:334:20:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:198:16:      Example path: cv32e40x_core.last_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:102:19: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.load_store_unit_i.trans'
+  102 |   trans_req_t     trans;
+      |                   ^~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:102:19:      Example path: cv32e40x_core.load_store_unit_i.trans
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:230:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:178:19:      Example path: cv32e40x_core.load_store_unit_i.be
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:519:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:110:19:      Example path: cv32e40x_core.load_store_unit_i.wpt_trans
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_mpu.sv:171:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:115:19:      Example path: cv32e40x_core.load_store_unit_i.alcheck_trans
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_align_check.sv:170:27:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_align_check.sv:65:27:      Example path: cv32e40x_core.load_store_unit_i.align_check_i.core_align_err_o
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_align_check.sv:85:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_align_check.sv:71:18:      Example path: cv32e40x_core.load_store_unit_i.align_check_i.align_trans_ready
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:625:19:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:165:19:      Example path: cv32e40x_core.load_store_unit_i.count_up
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:581:47:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:581:47:      Example path: cv32e40x_core.load_store_unit_i.__VdfgRegularize_h40ba07bd_1_1
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ex_stage.sv:474:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:297:16:      Example path: cv32e40x_core.ex_valid
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:283:16:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:178:19: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.load_store_unit_i.be'
+  178 |   logic [3:0]     be;                    
+      |                   ^~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:178:19:      Example path: cv32e40x_core.load_store_unit_i.be
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:519:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:110:19:      Example path: cv32e40x_core.load_store_unit_i.wpt_trans
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_mpu.sv:171:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:115:19:      Example path: cv32e40x_core.load_store_unit_i.alcheck_trans
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_align_check.sv:170:27:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_align_check.sv:65:27:      Example path: cv32e40x_core.load_store_unit_i.align_check_i.core_align_err_o
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_align_check.sv:85:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_align_check.sv:71:18:      Example path: cv32e40x_core.load_store_unit_i.align_check_i.align_trans_ready
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:625:19:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:165:19:      Example path: cv32e40x_core.load_store_unit_i.count_up
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:581:47:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_load_store_unit.sv:581:47:      Example path: cv32e40x_core.load_store_unit_i.__VdfgRegularize_h40ba07bd_1_1
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ex_stage.sv:474:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:297:16:      Example path: cv32e40x_core.ex_valid
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:283:16:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:311:16: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.dcsr'
+  311 |   dcsr_t       dcsr;
+      |                ^~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:311:16:      Example path: cv32e40x_core.dcsr
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:728:25: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.__VdfgExtracted_h611c91a9__0'
+  728 |         if (pending_nmi && nmi_allowed) begin
+      |                         ^~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:728:25:      Example path: cv32e40x_core.controller_i.controller_fsm_i.__VdfgExtracted_h611c91a9__0
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:775:40: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.__VdfgExtracted_h4d48ab7e__0'
+  775 |         end else if (pending_interrupt && interrupt_allowed) begin
+      |                                        ^~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:775:40:      Example path: cv32e40x_core.controller_i.controller_fsm_i.__VdfgExtracted_h4d48ab7e__0
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:824:41: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.__VdfgExtracted_h12d659b2__0'
+  824 |         end else if (pending_sync_debug && sync_debug_allowed) begin
+      |                                         ^~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:824:41:      Example path: cv32e40x_core.controller_i.controller_fsm_i.__VdfgExtracted_h12d659b2__0
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:172:9: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.exception_in_wb'
+  172 |   logic exception_in_wb;
+      |         ^~~~~~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:172:9:      Example path: cv32e40x_core.controller_i.controller_fsm_i.exception_in_wb
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:204:9: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.debug_interruptible'
+  204 |   logic debug_interruptible;
+      |         ^~~~~~~~~~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:204:9:      Example path: cv32e40x_core.controller_i.controller_fsm_i.debug_interruptible
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:190:9: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.pending_sync_debug'
+  190 |   logic pending_sync_debug;
+      |         ^~~~~~~~~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:190:9:      Example path: cv32e40x_core.controller_i.controller_fsm_i.pending_sync_debug
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:156:9: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.sys_mret_id'
+  156 |   logic sys_mret_id;              
+      |         ^~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:156:9:      Example path: cv32e40x_core.controller_i.controller_fsm_i.sys_mret_id
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:1063:33: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.__VdfgExtracted_he9f07ba1__0'
+ 1063 |         if (pending_single_step || etrigger_in_wb) begin
+      |                                 ^~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:1063:33:      Example path: cv32e40x_core.controller_i.controller_fsm_i.__VdfgExtracted_he9f07ba1__0
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:295:16: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.if_valid'
+  295 |   logic        if_valid;
+      |                ^~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:295:16:      Example path: cv32e40x_core.if_valid
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:198:16: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.last_op_if'
+  198 |   logic        last_op_if;
+      |                ^~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:198:16:      Example path: cv32e40x_core.last_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.abort_op_if'
+  204 |   logic        abort_op_if;
+      |                ^~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_bypass.sv:73:38: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.bypass_i.rf_rd_ex_match'
+   73 |   logic [REGFILE_NUM_READ_PORTS-1:0] rf_rd_ex_match;             
+      |                                      ^~~~~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_bypass.sv:73:38:      Example path: cv32e40x_core.controller_i.bypass_i.rf_rd_ex_match
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_bypass.sv:197:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:183:16:      Example path: cv32e40x_core.ctrl_byp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_bypass.sv:75:38: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.bypass_i.rf_rd_wb_match'
+   75 |   logic [REGFILE_NUM_READ_PORTS-1:0] rf_rd_wb_match;             
+      |                                      ^~~~~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_bypass.sv:75:38:      Example path: cv32e40x_core.controller_i.bypass_i.rf_rd_wb_match
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_bypass.sv:197:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:183:16:      Example path: cv32e40x_core.ctrl_byp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_wb_stage.sv:91:25: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.wb_stage_i.instr_valid'
+   91 |   logic                 instr_valid;
+      |                         ^~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_wb_stage.sv:91:25:      Example path: cv32e40x_core.wb_stage_i.instr_valid
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:283:16:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:157:9: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.jmp_id'
+  157 |   logic jmp_id;                   
+      |         ^~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:157:9:      Example path: cv32e40x_core.controller_i.controller_fsm_i.jmp_id
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:306:24:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:159:9:      Example path: cv32e40x_core.controller_i.controller_fsm_i.jump_taken_id
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:39:46: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.ex_stage_i.alu_i.ff_one_i.sel_nodes'
+   39 |   logic [2**NUM_LEVELS-1:0]                  sel_nodes;
+      |                                              ^~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:39:46:      Example path: cv32e40x_core.ex_stage_i.alu_i.ff_one_i.sel_nodes
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:66:84:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:40:46:      Example path: cv32e40x_core.ex_stage_i.alu_i.ff_one_i.index_nodes
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:66:84:      Example path: ASSIGNW
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:40:46: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.ex_stage_i.alu_i.ff_one_i.index_nodes'
+   40 |   logic [2**NUM_LEVELS-1:0] [NUM_LEVELS-1:0] index_nodes;
+      |                                              ^~~~~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:40:46:      Example path: cv32e40x_core.ex_stage_i.alu_i.ff_one_i.index_nodes
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:66:84:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_ff_one.sv:40:46:      Example path: cv32e40x_core.ex_stage_i.alu_i.ff_one_i.index_nodes
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:585:59: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.__VdfgRegularize_h87d8d57b_0_22'
+  585 |   assign ctrl_fsm_o.mhpmevent.id_invalid    = !id_valid_i && ex_ready_i;
+      |                                                           ^~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:585:59:      Example path: cv32e40x_core.controller_i.controller_fsm_i.__VdfgRegularize_h87d8d57b_0_22
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:283:16:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:297:16: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.ex_valid'
+  297 |   logic        ex_valid;
+      |                ^~~~~~~~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:297:16:      Example path: cv32e40x_core.ex_valid
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:283:16:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+%Warning-UNOPTFLAT: /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:340:80: Signal unoptimizable: Circular combinational logic: 'cv32e40x_core.controller_i.controller_fsm_i.__VdfgRegularize_h87d8d57b_0_26'
+  340 |                             (ex_wb_pipe_i.sys_en && ex_wb_pipe_i.sys_ebrk_insn && (ex_wb_pipe_i.priv_lvl == PRIV_LVL_M) &&
+      |                                                                                ^~
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:340:80:      Example path: cv32e40x_core.controller_i.controller_fsm_i.__VdfgRegularize_h87d8d57b_0_26
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:336:26:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:172:9:      Example path: cv32e40x_core.controller_i.controller_fsm_i.exception_in_wb
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:184:16:      Example path: cv32e40x_core.ctrl_fsm
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetcher.sv:84:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_prefetch_unit.sv:76:16:      Example path: cv32e40x_core.if_stage_i.prefetch_unit_i.fetch_priv_lvl_resp
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_debug_triggers.sv:328:117:      Example path: __VdfgRegularize_hd87f99a1_3_9
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: cv32e40x_core.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Error: Exiting due to 22 error(s), 56 warning(s)
+lint exit code: 1
+CP-0.2 LINT: FAIL (see messages above)
+
+--- build hello for RTL (rv32imc_zicsr / ilp32, MMIO console) ---
+CFLAGS: -march=rv32imc_zicsr -mabi=ilp32 -O2 -g -ffreestanding -nostartfiles -nostdlib -Wall -Wextra
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/phase0/rtl/hello_rtl.elf has a LOAD segment with RWX permissions
+   text	   data	    bss	    dec	    hex	filename
+    499	      3	      0	    502	    1f6	/home/dhanishta/build/kanrv/phase0/rtl/hello_rtl.elf
+hex words: 126
+
+--- verilate + build simulation ---
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:126:31:      Example path: tb_top.core_i.if_stage_i.prefetch_trans_addr
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_pma.sv:65:7:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_pma.sv:55:13:      Example path: tb_top.core_i.if_stage_i.mpu_i.pma_i.pma_cfg
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_pma.sv:111:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_mpu.sv:73:16:      Example path: tb_top.core_i.if_stage_i.mpu_i.pma_err
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_mpu.sv:99:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_mpu.sv:79:16:      Example path: tb_top.core_i.if_stage_i.mpu_i.mpu_status
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_alignment_buffer.sv:248:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:110:22:      Example path: tb_top.core_i.if_stage_i.prefetch_instr
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_compressed_decoder.sv:53:3:      Example path: ALWAYS
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:119:22:      Example path: tb_top.core_i.if_stage_i.instr_decompressed
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_if_stage.sv:349:21:      Example path: ASSIGNW
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_core.sv:204:16:      Example path: tb_top.core_i.abort_op_if
+                    /home/dhanishta/build/kanrv/repo/hw/core/rtl/cv32e40x_controller_fsm.sv:611:3:      Example path: ALWAYS
+%Error: Exiting due to 22 error(s)

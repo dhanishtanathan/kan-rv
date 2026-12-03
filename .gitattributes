@@ -1,0 +1,6 @@
+# LF everywhere: scripts run inside WSL/Linux and CRLF breaks bash/gas;
+# required for the clean-machine reproduction checkpoint (CP-7.2).
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.bit binary

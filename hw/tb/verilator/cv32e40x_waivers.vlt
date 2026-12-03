@@ -1,0 +1,36 @@
+`verilator_config
+// Lint waivers for the PINNED UPSTREAM CORE ONLY (cv32e40x 0.10.0,
+// commit 18c88fd7). Scope rule: nothing outside hw/core/ may be waived here.
+// Project RTL (hw/kanfu, hw/tb) must lint clean with zero waivers.
+//
+// Inventory these waivers answer to: results/raw/phase0/cp0_2 logs
+// (78 messages, 6 categories, all upstream). Justifications:
+//
+// BLKANDNBLK (error class, 22x, cv32e40x_csr.sv / cv32e40x_cs_registers.sv):
+//   parameterized CSR bit-generate mixes continuous assigns (read-only bits)
+//   with nonblocking writes (writable bits) on disjoint bit lanes of one
+//   vector. Functionally sound; a documented Verilator structural
+//   limitation, not a design bug. Waived per-file, not blanket.
+lint_off -rule BLKANDNBLK -file "*/hw/core/rtl/cv32e40x_csr.sv"
+lint_off -rule BLKANDNBLK -file "*/hw/core/rtl/cv32e40x_cs_registers.sv"
+
+// UNOPTFLAT (30x, 8 files): combinational valid/ready/halt networks between
+//   controller, pipeline stages and OBI interfaces look circular to
+//   the lint optimizer but converge; standard for handshake logic in
+//   this core family. Cost is simulation speed, not correctness.
+lint_off -rule UNOPTFLAT -file "*/hw/core/rtl/*.sv"
+
+// WIDTHEXPAND / WIDTHTRUNC (22x): implicit zero-extension/truncation in
+//   counter and index arithmetic; upstream coding idiom at the pinned tag.
+//   Verified benign by the core's own upstream verification suite.
+lint_off -rule WIDTHEXPAND -file "*/hw/core/rtl/*.sv"
+lint_off -rule WIDTHTRUNC -file "*/hw/core/rtl/*.sv"
+
+// IMPLICIT (3x, ex_stage/debug_triggers): signals declared implicitly by
+//   assigns that tie off unused configuration paths (CLIC=0, reduced debug).
+lint_off -rule IMPLICIT -file "*/hw/core/rtl/cv32e40x_ex_stage.sv"
+lint_off -rule IMPLICIT -file "*/hw/core/rtl/cv32e40x_debug_triggers.sv"
+
+// COMBDLY (1x): behavioral simulation-only clock gate model uses a delayed
+//   combinational assignment by design (latch-based gate model).
+lint_off -rule COMBDLY -file "*cv32e40x_sim_clock_gate.sv"

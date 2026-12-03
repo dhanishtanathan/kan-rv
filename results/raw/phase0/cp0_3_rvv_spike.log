@@ -1,0 +1,23 @@
+=== CP-0.3: RVV smoke kernel -> Spike --isa=rv32gcv ===
+date-utc: 2026-07-20T13:44:21Z
+gcc: riscv32-unknown-elf-gcc (g6afcc4f6da9) 16.1.0
+spike: Spike RISC-V ISA Simulator 1.1.1-dev
+
+--- compile ---
+CFLAGS: -march=rv32gcv -mabi=ilp32f -O2 -g -ffreestanding -nostartfiles -nostdlib -Wall -Wextra
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/phase0/rvv_smoke.elf has a LOAD segment with RWX permissions
+   text	   data	    bss	    dec	    hex	filename
+   1545	     19	   4612	   6176	   1820	/home/dhanishta/build/kanrv/phase0/rvv_smoke.elf
+vector instructions present in binary (sample):
+38
+compile: OK
+
+--- run: spike --isa=rv32gcv rvv_smoke.elf ---
+rvv_smoke: VLEN = 128 bits
+elementwise 3a+b   : PASS
+indexed gather     : PASS
+reduction: vector = 136324, scalar = 136324
+sum reduction      : PASS
+CP-0.3 RESULT: PASS
+spike exit code: 0
+CP-0.3 RESULT: PASS (all vector idioms matched scalar reference)

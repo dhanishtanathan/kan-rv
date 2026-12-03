@@ -1,0 +1,98 @@
+=== CP-0.2: cv32e40x 0.10.0 -- Verilator lint + hello boot ===
+date-utc: 2026-07-20T13:49:01Z
+verilator: Verilator 5.024 2024-04-05 rev v5.024
+core commit: 18c88fd78a37f270c8301c552f5fd0f564d0ab20
+gcc: riscv32-unknown-elf-gcc (g6afcc4f6da9) 16.1.0
+
+--- resolve manifest (rtl + sim clock gate; rvfi/wrapper excluded:
+    behavioral tracing only, not part of the synthesizable core) ---
+sv files in flist: 46
+
+--- lint: verilator --lint-only --top-module cv32e40x_core ---
+%Error: Cannot find file containing module: KAN/hw/core/rtl/include
+        ... Looked in:
+             /mnt/c/Users/Lenovo/RISC-V/KAN/hw/core/rtl/include
+             /mnt/c/Users/Lenovo/RISC-V/KAN/hw/core/rtl/include.v
+             /mnt/c/Users/Lenovo/RISC-V/KAN/hw/core/rtl/include.sv
+             KAN/hw/core/rtl/include
+             KAN/hw/core/rtl/include.v
+             KAN/hw/core/rtl/include.sv
+             obj_dir/KAN/hw/core/rtl/include
+             obj_dir/KAN/hw/core/rtl/include.v
+             obj_dir/KAN/hw/core/rtl/include.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/../bhv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/../bhv/include
+%Error: Cannot find file containing module: KAN/hw/core/rtl/../sva
+%Error: Cannot find file containing module: /mnt/c/Users/Lenovo/RISC-V
+%Error: Cannot find file containing module: KAN/hw/core/rtl/include/cv32e40x_pkg.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_if_c_obi.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_if_xif.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_align_check.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_if_stage.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_csr.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_debug_triggers.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_cs_registers.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_register_file.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_register_file_wrapper.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_write_buffer.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_lsu_response_filter.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_load_store_unit.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_id_stage.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_i_decoder.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_m_decoder.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_a_decoder.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_b_decoder.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_decoder.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_compressed_decoder.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_sequencer.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_alignment_buffer.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_prefetch_unit.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_mult.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_int_controller.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_clic_int_controller.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_ex_stage.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_wb_stage.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_div.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_alu.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_ff_one.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_popcnt.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_alu_b_cpop.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_controller_fsm.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_controller_bypass.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_controller.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_instr_obi_interface.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_data_obi_interface.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_prefetcher.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_sleep_unit.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_core.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_mpu.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_pma.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_pc_target.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_wpt.sv
+%Error: Exiting due to too many errors encountered; --error-limit=50
+lint exit code: 1
+CP-0.2 LINT: FAIL (see messages above)
+
+--- build hello for RTL (rv32imc_zicsr / ilp32, MMIO console) ---
+CFLAGS: -march=rv32imc_zicsr -mabi=ilp32 -O2 -g -ffreestanding -nostartfiles -nostdlib -Wall -Wextra
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/phase0/rtl/hello_rtl.elf has a LOAD segment with RWX permissions
+   text	   data	    bss	    dec	    hex	filename
+    499	      3	      0	    502	    1f6	/home/dhanishta/build/kanrv/phase0/rtl/hello_rtl.elf
+hex words: 126
+
+--- verilate + build simulation ---
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_popcnt.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_alu_b_cpop.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_controller_fsm.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_controller_bypass.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_controller.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_instr_obi_interface.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_data_obi_interface.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_prefetcher.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_sleep_unit.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_core.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_mpu.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_pma.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_pc_target.sv
+%Error: Cannot find file containing module: KAN/hw/core/rtl/cv32e40x_wpt.sv
+%Error: Exiting due to too many errors encountered; --error-limit=50

@@ -1,0 +1,16 @@
+=== CP-0.1: hello.c -> riscv32-unknown-elf-gcc -> Spike ===
+date-utc: 2026-07-20T13:42:45Z
+gcc: riscv32-unknown-elf-gcc (g6afcc4f6da9) 16.1.0
+spike: Spike RISC-V ISA Simulator 1.1.1-dev
+
+--- compile ---
+CFLAGS: -march=rv32gcv -mabi=ilp32f -O2 -g -ffreestanding -nostartfiles -nostdlib -Wall -Wextra
+/home/dhanishta/tools/riscv/riscv32-unknown-elf/bin/ld: warning: /home/dhanishta/build/kanrv/phase0/hello_spike.elf has a LOAD segment with RWX permissions
+   text	   data	    bss	    dec	    hex	filename
+    655	     19	     64	    738	    2e2	/home/dhanishta/build/kanrv/phase0/hello_spike.elf
+compile: OK
+
+--- run: spike --isa=rv32gcv hello_spike.elf ---
+Hello, KAN-RV: rv32 toolchain and simulator are alive.
+spike exit code: 0
+CP-0.1 RESULT: PASS (program printed banner and exited 0)
